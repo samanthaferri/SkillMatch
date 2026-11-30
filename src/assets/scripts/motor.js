@@ -3,11 +3,11 @@
 //-----------------------------------------------------------------------
 
 const Candidato = require("./Candidato");
-const candidatos = require("./database/bd_candidatos");
+const candidatos = require("../../database/bd_candidatos");
 const VagaRemota = require("./VagaRemota");
 const VagaPresencial = require("./VagaPresencial");
-const vagasRemotas = require("./database/bd_vagas_remotas");
-const vagasPresenciais = require("./database/bd_vagas_presenciais");
+const vagasRemotas = require("../../database/bd_vagas_remotas");
+const vagasPresenciais = require("../../database/bd_vagas_presenciais");
 
 //-----------------------------------------------------------------------
 // BUSCA DOS DADOS
