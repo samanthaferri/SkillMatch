@@ -1,0 +1,39 @@
+/* Tokens do design system */
+:root {
+  /* Cores da marca */
+  --color-violet: #2b1e70;
+  --color-pink: #ff2773;
+
+  /* Cores por função */
+  --color-background: #f8f7fc;
+  --color-surface: #ffffff;
+  --color-text: #211b35;
+  --color-border: #e4e0ef;
+  --color-brand: var(--color-violet);
+  --color-brand-secondary: var(--color-pink);
+  --color-on-brand: #ffffff;
+
+  /* Tipografia */
+  --font-family-base: "Outfit", sans-serif;
+  --font-size-body: 1rem;
+  --font-weight-semibold: 600;
+}
+
+:root[data-theme="dark"] {
+  /* Cores da marca no tema escuro */
+  --color-violet: #b4bbff;
+  --color-pink: #fe4d94;
+
+  /* Cores por função */
+  --color-background: #151222;
+  --color-surface: #211b35;
+  --color-text: #f8f7fc;
+  --color-border: #423a54;
+  --color-on-brand: #211b35;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+}
