@@ -41,4 +41,4 @@ class VagaPresencial extends Vaga {
   }
 }
 
-module.exports = VagaPresencial;
+export default VagaPresencial;

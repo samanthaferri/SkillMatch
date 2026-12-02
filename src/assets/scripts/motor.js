@@ -2,12 +2,9 @@
 // SkillMatch JS: Simulador de Compatibilidade com Vaga Front-End Júnior
 //-----------------------------------------------------------------------
 
-const Candidato = require("./Candidato");
-const candidatos = require("../../database/bd_candidatos");
-const VagaRemota = require("./VagaRemota");
-const VagaPresencial = require("./VagaPresencial");
-const vagasRemotas = require("../../database/bd_vagas_remotas");
-const vagasPresenciais = require("../../database/bd_vagas_presenciais");
+import Candidato from "./Candidato";
+import VagaRemota from "./VagaRemota";
+import VagaPresencial from "./VagaPresencial";
 
 //-----------------------------------------------------------------------
 // BUSCA DOS DADOS

@@ -65,4 +65,4 @@ class VagaRemota extends Vaga {
   }
 }
 
-module.exports = VagaRemota;
+export default VagaRemota;
