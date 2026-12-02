@@ -237,6 +237,30 @@ body {
 /*  Define a aparência, as variantes e os estados dos componentes da interface. 
     Estilo de botões, campos, badges, alertas e cards de vaga, 
     incluindo variantes e estados como hover, desabilitado e erro. */
+
+.form-input {
+  color: var(--color-text);
+  border: 1px solid var(--color-border-default);
+  border-radius: 12px;
+  font-size: 14px;
+  background-color: var(--color-surface-default);
+  padding: 12px;
+}
+/* :focus -> Foco ao clicar ou navegar pelo teclado
+:disabled -> Campo desabilitado pelo atributo disabled no HTML
+[aria-invalid="true"] ->  Campo marcado como inválido depois da validação. */
+/*     .form-input,
+.form-select,
+.form-textarea  
+
+- Padrão — .form-input
+- Preenchido — .is-filled
+- Foco — :focus
+- Erro — aria-invalid="true"
+- Sucesso — .is-success
+- Desabilitado — :disabled
+Texto de apoio ou mensagem abaixo do campo — .form-helper
+*/
 /* ----------------------------------------------------------------------------- */
 
 /* ----------------------------------------------------------------------------- */
