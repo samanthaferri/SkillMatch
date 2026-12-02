@@ -28,4 +28,4 @@ class Candidato {
   }
 }
 
-module.exports = Candidato;
+export default Candidato;
