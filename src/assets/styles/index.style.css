@@ -1,7 +1,9 @@
-/* ----------------------------------------------------------------------- */
-/* PARTE 1: TOKENS DO DESIGN SYSTEM (FIGMA) */
-/* Tokens primitivos guardam valores. Semânticos indicam como usá-los. */
-/* ----------------------------------------------------------------------- */
+/* ------------------------------------------------------------------------------------------ */
+/*  PARTE 1: TOKENS DO DESIGN SYSTEM (FIGMA) */
+/*  Valores reutilizáveis do SkillMatch: cores e tipografia.
+    Os primitivos guardam os tons da paleta. Os semânticos dizem onde usar cada cor.
+    O :root define o tema claro. O tema escuro sobrescreve os tokens de cor que mudam.  */
+/* ------------------------------------------------------------------------------------------ */
 
 :root {
   /* Controla a aparência dos elementos nativos do navegador. */
@@ -214,26 +216,36 @@
 }
 
 /* ----------------------------------------------------------------------- */
-/* PARTE 2: ESTILOS BASE */
+/*  PARTE 2: ESTILOS BASE */
+/*  Aplica os padrões globais de tipografia, fundo e foco por teclado.
 /* ----------------------------------------------------------------------- */
+
 body {
   background-color: var(--color-background);
   color: var(--color-text);
   font-family: var(--font-family-base);
 }
 
-/* ----------------------------------------------------------------------- */
-/* PARTE 3: LAYOUT COMPARTILHADO */
-/* ----------------------------------------------------------------------- */
+/* ----------------------------------------------------------------------------- */
+/*  PARTE 3: LAYOUT COMPARTILHADO */
+/*  Define o cabeçalho, as margens laterais e a largura máxima do conteúdo
+    nas telas de Perfil e de resultados.  */
+/* ----------------------------------------------------------------------------- */
 
-/* ----------------------------------------------------------------------- */
-/* PARTE 4: COMPONENTES REUTILIZÁVEIS */
-/* ----------------------------------------------------------------------- */
+/* ----------------------------------------------------------------------------- */
+/*  PARTE 4: COMPONENTES REUTILIZÁVEIS */
+/*  Define a aparência, as variantes e os estados dos componentes da interface. 
+    Estilo de botões, campos, badges, alertas e cards de vaga, 
+    incluindo variantes e estados como hover, desabilitado e erro. */
+/* ----------------------------------------------------------------------------- */
 
-/* ----------------------------------------------------------------------- */
-/* PARTE 5: TELA DE PERFIL */
-/* ----------------------------------------------------------------------- */
+/* ----------------------------------------------------------------------------- */
+/*  PARTE 5: TELA DE PERFIL */
+/*  Organiza os campos, a lista de habilidades e as ações do formulário. */
+/* ----------------------------------------------------------------------------- */
 
-/* ----------------------------------------------------------------------- */
-/* PARTE 6: TELA PRINCIPAL */
-/* ----------------------------------------------------------------------- */
+/* ----------------------------------------------------------------------------- */
+/*  PARTE 6: TELA PRINCIPAL */
+/*   Organiza o painel de resultados e distribui os cards de vaga com Flexbox,
+   partindo do layout mobile */
+/* ----------------------------------------------------------------------------- */
