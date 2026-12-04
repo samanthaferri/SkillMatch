@@ -89,25 +89,10 @@ function criarContadorComparacoes() {
 
 async function main() {
   try {
-    // Buscar os candidatos e transformar cada objeto em uma instância da classe Candidato
-    const candidatosResponse = await buscarCandidatos();
-    const listaCandidatos = candidatosResponse.map(
-      (candidatosObj) =>
-        new Candidato(
-          candidatosObj.nome,
-          candidatosObj.sobrenome,
-          candidatosObj.areaInteresse,
-          candidatosObj.habilidades,
-          candidatosObj.tempoExperiencia,
-        ),
-    );
+    const vagasResponse = await buscarVagas();
 
     // Buscar as vagas remotas e criar os objetos da classe VagaRemota
-    const vagasRemotasResponse = await bucarVagasRemotas().catch((erro) => {
-      console.log(`⚠️ ${erro}`);
-      return [];
-    });
-
+    const vagasRemotasResponse = vagasResponse.filter((vaga) => vaga.modalidade === "remota");
     const listaVagasRemotas = vagasRemotasResponse.map(
       (remotasObj) =>
         new VagaRemota(
@@ -122,12 +107,9 @@ async function main() {
         ),
     );
 
+    console.log(listaVagasRemotas);
     // Buscar as vagas presenciais e criar os objetos da classe VagaPresencial
-    const vagasPresenciaisResponse = await bucarVagasPresenciais().catch((erro) => {
-      console.log(`⚠️ ${erro}`);
-      return [];
-    });
-
+    const vagasPresenciaisResponse = vagasResponse.filter((vaga) => vaga.modalidade === "presencial");
     const listaVagasPresenciais = vagasPresenciaisResponse.map(
       (presenciaisObj) =>
         new VagaPresencial(
@@ -141,17 +123,15 @@ async function main() {
           presenciaisObj.valeTransporte,
         ),
     );
+    console.log(listaVagasPresenciais);
 
     //-----------------------------------------------------------------------
     // EXIBIR CANDIDATOS E VAGAS (*******AJUSTAR*******)
     //-----------------------------------------------------------------------
 
-    console.log(`\n\n...................... Candidatos (${listaCandidatos.length}) ......................\n`);
+    console.log(`\n\n...................... Candidato ......................\n`);
 
-    //Mostrando todos os candidatos disponíveis
-    listaCandidatos.forEach((candidato) => {
-      candidato.mostrarCandidato();
-    });
+    candidato.mostrarCandidato();
 
     // Juntar as vagas presenciais e remotas em um único array
     const listaVagas = listaVagasPresenciais.concat(listaVagasRemotas);
@@ -176,7 +156,7 @@ async function main() {
     const contadorComparacoes = criarContadorComparacoes();
 
     // Realizar as comparações utilizando a função com callback
-    analisarCompatibilidades(listaCandidatos, listaVagas, (resultado) => {
+    analisarCompatibilidades(candidato, listaVagas, (resultado) => {
       resultadoCompatibilidade.push(resultado);
 
       // Registrar uma comparação realizada (closure)
@@ -192,59 +172,56 @@ async function main() {
 
     console.log(`\n\n...................... Vagas mais compatíveis ......................\n`);
 
-    // Analisar os resultados de cada candidato separadamente
-    listaCandidatos.forEach((candidato) => {
-      // Filtrar apenas os resultados do candidato que possuem percentual numérico
-      const resultadosCandidato = resultadoCompatibilidade.filter((resultado) => {
-        return resultado.candidato === candidato && typeof resultado.compatibilidade.percentual === "number";
-      });
-
-      // Procurar a maior compatibilidade até encontrar 100% ou terminar a lista
-      let maiorPercentual = 0;
-      let indice = 0;
-
-      while (indice < resultadosCandidato.length && maiorPercentual < 100) {
-        const percentual = resultadosCandidato[indice].compatibilidade.percentual;
-
-        if (percentual > maiorPercentual) {
-          maiorPercentual = percentual;
-        }
-
-        indice++;
-      }
-
-      // Encontrar todas as vagas com o maior percentual, incluindo possíveis empates
-      const melhoresVagas = resultadosCandidato.filter((resultado) => {
-        return resultado.compatibilidade.percentual === maiorPercentual;
-      });
-
-      // Mostrar as vagas mais compatíveis para o candidato
-      console.log(`\n🏆 Melhores vagas para ${candidato.nome} ${candidato.sobrenome}:`);
-
-      if (melhoresVagas.length > 0) {
-        melhoresVagas.forEach((resultado) => {
-          console.log(`● ${resultado.vaga} (${resultado.compatibilidade.percentual}% de compatibilidade)`);
-          console.log(`  Empresa: ${resultado.empresa}`);
-        });
-      } else {
-        console.log("  Nenhuma vaga pôde ser avaliada.");
-      }
-
-      // Encontrar as vagas que não possuem requisitos cadastrados
-      const vagasNaoAvaliaveis = resultadoCompatibilidade.filter((resultado) => {
-        return resultado.candidato === candidato && resultado.compatibilidade.percentual === "Não avaliável";
-      });
-
-      // Mostrar as vagas não avaliáveis separadamente
-      if (vagasNaoAvaliaveis.length > 0) {
-        console.log(`\n❌ Vagas não avaliáveis ${candidato.nome} ${candidato.sobrenome}:`);
-
-        vagasNaoAvaliaveis.forEach((resultado) => {
-          console.log(`● ${resultado.vaga} (Sem requisitos cadastrados)`);
-          console.log(`  Empresa: ${resultado.empresa}`);
-        });
-      }
+    // Filtrar apenas os resultados do candidato que possuem percentual numérico
+    const resultadosCandidato = resultadoCompatibilidade.filter((resultado) => {
+      return resultado.candidato === candidato && typeof resultado.compatibilidade.percentual === "number";
     });
+
+    // Procurar a maior compatibilidade até encontrar 100% ou terminar a lista
+    let maiorPercentual = 0;
+    let indice = 0;
+
+    while (indice < resultadosCandidato.length && maiorPercentual < 100) {
+      const percentual = resultadosCandidato[indice].compatibilidade.percentual;
+
+      if (percentual > maiorPercentual) {
+        maiorPercentual = percentual;
+      }
+
+      indice++;
+    }
+
+    // Encontrar todas as vagas com o maior percentual, incluindo possíveis empates
+    const melhoresVagas = resultadosCandidato.filter((resultado) => {
+      return resultado.compatibilidade.percentual === maiorPercentual;
+    });
+
+    // Mostrar as vagas mais compatíveis para o candidato
+    console.log(`\n🏆 Melhores vagas para ${candidato.nome} ${candidato.sobrenome}:`);
+
+    if (melhoresVagas.length > 0) {
+      melhoresVagas.forEach((resultado) => {
+        console.log(`● ${resultado.vaga} (${resultado.compatibilidade.percentual}% de compatibilidade)`);
+        console.log(`  Empresa: ${resultado.empresa}`);
+      });
+    } else {
+      console.log("  Nenhuma vaga pôde ser avaliada.");
+    }
+
+    // Encontrar as vagas que não possuem requisitos cadastrados
+    const vagasNaoAvaliaveis = resultadoCompatibilidade.filter((resultado) => {
+      return resultado.candidato === candidato && resultado.compatibilidade.percentual === "Não avaliável";
+    });
+
+    // Mostrar as vagas não avaliáveis separadamente
+    if (vagasNaoAvaliaveis.length > 0) {
+      console.log(`\n❌ Vagas não avaliáveis ${candidato.nome} ${candidato.sobrenome}:`);
+
+      vagasNaoAvaliaveis.forEach((resultado) => {
+        console.log(`● ${resultado.vaga} (Sem requisitos cadastrados)`);
+        console.log(`  Empresa: ${resultado.empresa}`);
+      });
+    }
 
     //-----------------------------------------------------------------------
     // RECOMENDAÇÕES DE ESTUDO (RF07) (*******AJUSTAR*******)
