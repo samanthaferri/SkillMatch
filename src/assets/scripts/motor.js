@@ -36,25 +36,30 @@ async function buscarVagas() {
   }
 }
 
-// Teste da busca de vagas
-buscarVagas()
-  .then((vagas) => console.log(vagas))
-  .catch((erro) => console.error(erro.message));
+//Dados do candidato
+const candidato = new Candidato(
+  "Samantha", //nome
+  "Ferri", //sobrenome
+  "Front-End", //área de interesse
+  [
+    "HTML",
+    "CSS",
+    "JavaScript",
+  ], //habilidades
+  1, //tempo de experiência
+);
+console.log(candidato);
 
 //-----------------------------------------------------------------------
 // ANÁLISE DE COMPATIBILIDADE
 //-----------------------------------------------------------------------
-/* 
-// Comparar cada candidato com todas as vagas
-function analisarCompatibilidades(candidatos, vagas, aoComparar) {
-  // Percorrer a lista de candidatos
-  for (let i = 0; i < candidatos.length; i++) {
-    // Percorrer todas as vagas para cada candidato
-    for (let j = 0; j < vagas.length; j++) {
-      const resultado = vagas[j].compararCompatibilidade(candidatos[i]);
 
-      aoComparar(resultado); //callback
-    }
+// Comparar o candidato com todas as vagas
+function analisarCompatibilidades(candidato, vagas, aoComparar) {
+  // Percorrer todas as vagas para o candidato
+  for (let j = 0; j < vagas.length; j++) {
+    const resultado = vagas[j].compararCompatibilidade(candidato);
+    aoComparar(resultado); //callback
   }
 }
 
@@ -79,7 +84,7 @@ function criarContadorComparacoes() {
 }
 
 //-----------------------------------------------------------------------
-// EXECUÇÃO PRINCIPAL
+// EXECUÇÃO PRINCIPAL (*******AJUSTAR*******)
 //-----------------------------------------------------------------------
 
 async function main() {
@@ -138,7 +143,7 @@ async function main() {
     );
 
     //-----------------------------------------------------------------------
-    // EXIBIR CANDIDATOS E VAGAS
+    // EXIBIR CANDIDATOS E VAGAS (*******AJUSTAR*******)
     //-----------------------------------------------------------------------
 
     console.log(`\n\n...................... Candidatos (${listaCandidatos.length}) ......................\n`);
@@ -159,7 +164,7 @@ async function main() {
     });
 
     //-----------------------------------------------------------------------
-    // CALCULAR COMPATIBILIDADE
+    // CALCULAR COMPATIBILIDADE (*******AJUSTAR*******)
     //-----------------------------------------------------------------------
 
     console.log(`\n\n...................... Calculando compatibilidade ......................\n`);
@@ -182,7 +187,7 @@ async function main() {
     console.log(`\n📊 Total de comparações realizadas: ${contadorComparacoes.consultar()}`);
 
     //-----------------------------------------------------------------------
-    // ENCONTRAR AS VAGAS MAIS COMPATÍVEIS (RF06)
+    // ENCONTRAR AS VAGAS MAIS COMPATÍVEIS (RF06) (*******AJUSTAR*******)
     //-----------------------------------------------------------------------
 
     console.log(`\n\n...................... Vagas mais compatíveis ......................\n`);
@@ -242,7 +247,7 @@ async function main() {
     });
 
     //-----------------------------------------------------------------------
-    // RECOMENDAÇÕES DE ESTUDO (RF07)
+    // RECOMENDAÇÕES DE ESTUDO (RF07) (*******AJUSTAR*******)
     //-----------------------------------------------------------------------
 
     console.log(`\n\n...................... Recomendações de estudo ......................\n`);
@@ -318,7 +323,7 @@ async function main() {
       });
 
       //-----------------------------------------------------
-      // EXIBIR O PLANO DE ESTUDOS
+      // EXIBIR O PLANO DE ESTUDOS (*******AJUSTAR*******)
       //-----------------------------------------------------
 
       // Mostrar o candidato e a quantidade de vagas avaliadas
@@ -391,4 +396,3 @@ async function main() {
 }
 
 main();
- */
