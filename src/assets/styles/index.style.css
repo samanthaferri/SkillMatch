@@ -1,0 +1,275 @@
+/* ------------------------------------------------------------------------------------------ */
+/*  PARTE 1: TOKENS DO DESIGN SYSTEM (FIGMA) */
+/*  Valores reutilizáveis do SkillMatch: cores e tipografia.
+    Os primitivos guardam os tons da paleta. Os semânticos dizem onde usar cada cor.
+    O :root define o tema claro. O tema escuro sobrescreve os tokens de cor que mudam.  */
+/* ------------------------------------------------------------------------------------------ */
+
+:root {
+  /* Controla a aparência dos elementos nativos do navegador. */
+  color-scheme: light;
+
+  /* Cores primitivas: brand */
+  --color-pink-50: #fff0f5;
+  --color-pink-100: #ffccde;
+  --color-pink-200: #ff99bd;
+  --color-pink-300: #ff4d95;
+  --color-pink-400: #ff337a;
+  --color-pink-450: #ff2773;
+  --color-pink-700: #bb1451;
+  --color-pink-800: #981143;
+  --color-pink-900: #790c36;
+
+  --color-violet-50: #f5f1ff;
+  --color-violet-100: #dcd7f4;
+  --color-violet-200: #b8aeea;
+  --color-violet-300: #9586df;
+  --color-violet-400: #725ed4;
+  --color-violet-600: #3f2ba1;
+  --color-violet-750: #2b1e70;
+  --color-violet-800: #1f1551;
+  --color-violet-muted: #544a8c;
+
+  /* Cores primitivas · neutros */
+  --color-neutral-ink: #190134;
+  --color-neutral-white: #ffffff;
+
+  --color-neutral-50: #faf8fc;
+  --color-neutral-100: #f3eff7;
+  --color-neutral-150: #edeaf0;
+  --color-neutral-200: #e4ddeb;
+  --color-neutral-350: #b3abbc;
+  --color-neutral-400: #a99ab7;
+  --color-neutral-600: #756480;
+  --color-neutral-650: #685879;
+  --color-neutral-700: #51405f;
+  --color-neutral-800: #33233f;
+  --color-neutral-900: #24152f;
+  --color-neutral-950: #1e1127;
+
+  /*   Cores primitivas: feedback*/
+  --color-green-50: #eaf8ef;
+  --color-green-200: #b4e4c8;
+  --color-green-300: #8ed7ac;
+  --color-green-600: #35975e;
+  --color-green-700: #287146;
+  --color-green-900: #0d2617;
+
+  --color-red-50: #fce9ea;
+  --color-red-200: #f1a7ad;
+  --color-red-300: #ea7b84;
+  --color-red-400: #e34f5b;
+  --color-red-500: #dd2232;
+  --color-red-600: #b01c28;
+  --color-red-900: #2c070a;
+
+  --color-yellow-50: #fdf7e8;
+  --color-yellow-200: #f7e0a1;
+  --color-yellow-300: #f3d072;
+  --color-yellow-500: #ebb114;
+  --color-yellow-700: #8d6a0c;
+  --color-yellow-900: #2f2304;
+
+  /* Cores semânticas: marca. */
+  /* Use para destaques visuais que acompanham o tema. */
+  --color-brand-primary: var(--color-pink-450);
+  --color-brand-primary-light: var(--color-pink-300);
+  --color-brand-secondary: var(--color-violet-750);
+  --color-brand-secondary-light: var(--color-violet-muted);
+
+  /* Cores semânticas: fundos */
+  --color-background-canvas: var(--color-neutral-50); /* páginas */
+  --color-surface-default: var(--color-neutral-white); /* cards e campos */
+  --color-background-subtle: var(--color-neutral-100); /* apoio com menos destaque */
+
+  /* Use no fundo de avisos e badges. Combine os tokens do mesmo estado. */
+  --color-background-info: var(--color-pink-50);
+  --color-background-success: var(--color-green-50);
+  --color-background-warning: var(--color-yellow-50);
+  --color-background-error: var(--color-red-50);
+
+  /* Cores semânticas: ações */
+  /* Use background no fundo e content no texto e ícone.*/
+  --color-action-primary-background: var(--color-pink-450);
+  --color-action-primary-content: var(--color-neutral-ink);
+  --color-action-primary-hover: var(--color-pink-700);
+  --color-action-primary-hover-content: var(--color-neutral-white);
+
+  --color-action-secondary-background: var(--color-violet-muted);
+  --color-action-secondary-content: var(--color-neutral-white);
+  --color-action-secondary-hover: var(--color-violet-800);
+  --color-action-secondary-hover-content: var(--color-neutral-white);
+
+  --color-action-subtle-background: var(--color-pink-50);
+  --color-action-subtle-content: var(--color-pink-800);
+  --color-action-subtle-hover: var(--color-pink-100);
+
+  --color-action-disabled-background: var(--color-neutral-200);
+  --color-action-disabled-content: var(--color-neutral-600);
+
+  /* Cores semânticas: bordas */
+  /*  Use subtle em divisores, default em contornos gerais, control em campos e botões com contorno, e focus no indicador de foco.*/
+  --color-border-subtle: var(--color-neutral-150);
+  --color-border-default: var(--color-neutral-350);
+  --color-border-control: var(--color-neutral-600);
+  --color-border-focus: var(--color-violet-400);
+
+  /* Use em contornos que sinalizam um estado de feedback. */
+  --color-border-info: var(--color-pink-300);
+  --color-border-success: var(--color-green-600);
+  --color-border-warning: var(--color-yellow-500);
+  --color-border-error: var(--color-red-400);
+
+  /* Cores semânticas: textos */
+  --color-text-primary: var(--color-neutral-ink); /* leitura principal */
+  --color-text-secondary: var(--color-neutral-650); /* apoio */
+  --color-text-tertiary: var(--color-neutral-600); /* informações de menor destaque */
+  --color-text-inverse: var(--color-neutral-white); /* superfícies de marca que pedem a cor de leitura invertida */
+
+  /* Use brand para texto em rosa e brand-secondary para texto em violeta. */
+  --color-text-brand: var(--color-pink-700);
+  --color-text-brand-secondary: var(--color-violet-750);
+
+  /* Use no texto de avisos e badges. Combine com o fundo do mesmo estado. */
+  --color-text-info: var(--color-pink-800);
+  --color-text-success: var(--color-green-700);
+  --color-text-warning: var(--color-yellow-700);
+  --color-text-error: var(--color-red-600);
+
+  /* Cores semânticas: ícones */
+  --color-icon-primary: var(--color-text-primary);
+  --color-icon-secondary: var(--color-text-secondary);
+  --color-icon-inverse: var(--color-text-inverse);
+  --color-icon-brand: var(--color-pink-450);
+  --color-icon-brand-secondary: var(--color-pink-700);
+
+  /* Tipografia */
+  --font-family-base: "Outfit", sans-serif;
+  --font-size-body: 1rem;
+  --font-weight-semibold: 600;
+}
+
+/* Ative este tema com data-theme="dark" no <html>.
+   Declare aqui apenas os valores semânticos que mudam. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Marca */
+  --color-brand-primary: var(--color-pink-300);
+  --color-brand-primary-light: var(--color-pink-200);
+  --color-brand-secondary: var(--color-violet-200);
+  --color-brand-secondary-light: var(--color-violet-100);
+
+  /* Fundos */
+  --color-background-canvas: var(--color-neutral-950);
+  --color-surface-default: var(--color-neutral-900);
+  --color-background-subtle: var(--color-neutral-800);
+
+  --color-background-info: var(--color-pink-900);
+  --color-background-success: var(--color-green-900);
+  --color-background-warning: var(--color-yellow-900);
+  --color-background-error: var(--color-red-900);
+
+  /* Ações */
+  --color-action-primary-background: var(--color-pink-300);
+  --color-action-primary-hover: var(--color-pink-200);
+  --color-action-primary-hover-content: var(--color-neutral-ink);
+
+  --color-action-secondary-content: var(--color-violet-50);
+  --color-action-secondary-hover: var(--color-violet-300);
+  --color-action-secondary-hover-content: var(--color-neutral-ink);
+
+  --color-action-subtle-background: var(--color-neutral-800);
+  --color-action-subtle-content: var(--color-pink-200);
+  --color-action-subtle-hover: var(--color-neutral-700);
+
+  --color-action-disabled-background: var(--color-neutral-800);
+  --color-action-disabled-content: var(--color-neutral-400);
+
+  /* Bordas */
+  --color-border-subtle: var(--color-neutral-800);
+  --color-border-default: var(--color-neutral-600);
+  --color-border-control: var(--color-neutral-400);
+  --color-border-focus: var(--color-violet-300);
+
+  --color-border-success: var(--color-green-300);
+  --color-border-warning: var(--color-yellow-300);
+  --color-border-error: var(--color-red-300);
+
+  /* Texto */
+  --color-text-primary: var(--color-neutral-white);
+  --color-text-secondary: var(--color-neutral-200);
+  --color-text-tertiary: var(--color-neutral-400);
+  --color-text-inverse: var(--color-neutral-ink);
+
+  --color-text-brand: var(--color-pink-300);
+  --color-text-brand-secondary: var(--color-violet-200);
+
+  --color-text-info: var(--color-pink-200);
+  --color-text-success: var(--color-green-200);
+  --color-text-warning: var(--color-yellow-200);
+  --color-text-error: var(--color-red-200);
+
+  /* Ícones. Os aliases de texto acompanham o tema. */
+  --color-icon-brand: var(--color-pink-300);
+  --color-icon-brand-secondary: var(--color-violet-200);
+}
+
+/* ----------------------------------------------------------------------- */
+/*  PARTE 2: ESTILOS BASE */
+/*  Aplica os padrões globais de tipografia, fundo e foco por teclado.
+/* ----------------------------------------------------------------------- */
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+}
+
+/* ----------------------------------------------------------------------------- */
+/*  PARTE 3: LAYOUT COMPARTILHADO */
+/*  Define o cabeçalho, as margens laterais e a largura máxima do conteúdo
+    nas telas de Perfil e de resultados.  */
+/* ----------------------------------------------------------------------------- */
+
+/* ----------------------------------------------------------------------------- */
+/*  PARTE 4: COMPONENTES REUTILIZÁVEIS */
+/*  Define a aparência, as variantes e os estados dos componentes da interface. 
+    Estilo de botões, campos, badges, alertas e cards de vaga, 
+    incluindo variantes e estados como hover, desabilitado e erro. */
+
+.form-input {
+  color: var(--color-text);
+  border: 1px solid var(--color-border-default);
+  border-radius: 12px;
+  font-size: 14px;
+  background-color: var(--color-surface-default);
+  padding: 12px;
+}
+/* :focus -> Foco ao clicar ou navegar pelo teclado
+:disabled -> Campo desabilitado pelo atributo disabled no HTML
+[aria-invalid="true"] ->  Campo marcado como inválido depois da validação. */
+/*     .form-input,
+.form-select,
+.form-textarea  
+
+- Padrão — .form-input
+- Preenchido — .is-filled
+- Foco — :focus
+- Erro — aria-invalid="true"
+- Sucesso — .is-success
+- Desabilitado — :disabled
+Texto de apoio ou mensagem abaixo do campo — .form-helper
+*/
+/* ----------------------------------------------------------------------------- */
+
+/* ----------------------------------------------------------------------------- */
+/*  PARTE 5: TELA DE PERFIL */
+/*  Organiza os campos, a lista de habilidades e as ações do formulário. */
+/* ----------------------------------------------------------------------------- */
+
+/* ----------------------------------------------------------------------------- */
+/*  PARTE 6: TELA PRINCIPAL */
+/*   Organiza o painel de resultados e distribui os cards de vaga com Flexbox,
+   partindo do layout mobile */
+/* ----------------------------------------------------------------------------- */

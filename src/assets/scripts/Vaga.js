@@ -139,4 +139,4 @@ class Vaga {
   }
 }
 
-module.exports = Vaga;
+export default Vaga;

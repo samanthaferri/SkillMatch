@@ -1,0 +1,1 @@
+/* pegar os resultados do motor.js e montar os cards na tela */
