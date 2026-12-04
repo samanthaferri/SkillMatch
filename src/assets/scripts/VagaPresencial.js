@@ -3,7 +3,7 @@
 // Herda os atributos e métodos da classe Vaga
 //--------------------------------------------------------------
 
-const Vaga = require("./Vaga");
+import Vaga from "./Vaga.js";
 
 class VagaPresencial extends Vaga {
   constructor(
