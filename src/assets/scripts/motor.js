@@ -2,61 +2,49 @@
 // SkillMatch JS: Simulador de Compatibilidade com Vaga Front-End Júnior
 //-----------------------------------------------------------------------
 
-import Candidato from "./Candidato";
-import VagaRemota from "./VagaRemota";
-import VagaPresencial from "./VagaPresencial";
+import Candidato from "./Candidato.js";
+import Vaga from "./Vaga.js";
+import VagaRemota from "./VagaRemota.js";
+import VagaPresencial from "./VagaPresencial.js";
 
 //-----------------------------------------------------------------------
 // BUSCA DOS DADOS
 //-----------------------------------------------------------------------
 
-// Simular a busca dos candidatos, com o setTimeout() para simular tempo de espera
-function buscarCandidatos() {
-  return new Promise((resolve, reject) => {
-    console.log("\n🔎 Buscando candidatos...\n");
+// Busca e valida os dados das vagas
+async function buscarVagas() {
+  try {
+    // Requisição ao arquivo JSON
+    const response = await fetch("./database/dados.json");
 
-    setTimeout(() => {
-      if (candidatos !== null && candidatos.length > 0) {
-        resolve(candidatos);
-      } else {
-        reject("Nenhum candidato encontrado!");
-      }
-    }, 1000);
-  });
+    // Validação da resposta da requisição
+    if (!response.ok) {
+      throw new Error("Erro ao buscar vagas!");
+    }
+
+    // Conversão do JSON em dados JavaScript
+    const vagas = await response.json();
+
+    // Validação do formato dos dados
+    if (!Array.isArray(vagas)) {
+      throw new Error("Formato de dados inválido!");
+    }
+
+    return vagas;
+  } catch (erro) {
+    throw erro;
+  }
 }
 
-// Simular a busca das vagas remotas
-function bucarVagasRemotas() {
-  return new Promise((resolve, reject) => {
-    console.log("\n🔎 Buscando vagas remotas...\n");
-    setTimeout(() => {
-      if (vagasRemotas != null && vagasRemotas.length > 0) {
-        resolve(vagasRemotas);
-      } else {
-        reject("Nenhuma vaga remota encontrada!");
-      }
-    }, 1000);
-  });
-}
-
-// Simular a busca das vagas presenciais
-function bucarVagasPresenciais() {
-  return new Promise((resolve, reject) => {
-    console.log("\n🔎 Buscando vagas presenciais...\n");
-    setTimeout(() => {
-      if (vagasPresenciais != null && vagasPresenciais.length > 0) {
-        resolve(vagasPresenciais);
-      } else {
-        reject("Nenhuma vaga presencial encontrada!");
-      }
-    }, 1000);
-  });
-}
+// Teste da busca de vagas
+buscarVagas()
+  .then((vagas) => console.log(vagas))
+  .catch((erro) => console.error(erro.message));
 
 //-----------------------------------------------------------------------
 // ANÁLISE DE COMPATIBILIDADE
 //-----------------------------------------------------------------------
-
+/* 
 // Comparar cada candidato com todas as vagas
 function analisarCompatibilidades(candidatos, vagas, aoComparar) {
   // Percorrer a lista de candidatos
@@ -403,3 +391,4 @@ async function main() {
 }
 
 main();
+ */
