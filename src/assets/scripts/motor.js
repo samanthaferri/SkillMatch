@@ -3,7 +3,6 @@
 //-----------------------------------------------------------------------
 
 import Candidato from "./Candidato.js";
-import Vaga from "./Vaga.js";
 import VagaRemota from "./VagaRemota.js";
 import VagaPresencial from "./VagaPresencial.js";
 
@@ -123,17 +122,17 @@ async function main() {
     );
 
     //-----------------------------------------------------------------------
-    // EXIBIR CANDIDATOS E VAGAS (*******AJUSTAR*******)
+    // EXIBIR CANDIDATOS E VAGAS
     //-----------------------------------------------------------------------
 
-    console.log(`\n\n...................... Candidato ......................\n`);
+    console.log(`\n\n.......... Candidato ..........\n`);
 
     candidato.mostrarCandidato();
 
     // Juntar as vagas presenciais e remotas em um único array
     const listaVagas = listaVagasPresenciais.concat(listaVagasRemotas);
 
-    console.log(`\n...................... Vagas (${listaVagas.length}) ......................\n`);
+    console.log(`\n.......... Vagas (${listaVagas.length}) ..........\n`);
 
     // Mostrar todas as vagas disponíveis
     listaVagas.forEach((vaga) => {
@@ -144,7 +143,7 @@ async function main() {
     // CALCULAR COMPATIBILIDADE
     //-----------------------------------------------------------------------
 
-    console.log(`\n\n...................... Calculando compatibilidade ......................\n`);
+    console.log(`\n\n.......... Calculando compatibilidade ..........\n`);
 
     // Comparar o candidato com todas as vagas e guardar os resultados em um array
     const resultadoCompatibilidade = [];
@@ -164,10 +163,10 @@ async function main() {
     console.log(`\n📊 Total de comparações realizadas: ${contadorComparacoes.consultar()}`);
 
     //-----------------------------------------------------------------------
-    // ENCONTRAR AS VAGAS MAIS COMPATÍVEIS (RF06) (*******AJUSTAR*******)
+    // ENCONTRAR AS VAGAS MAIS COMPATÍVEIS (RF06)
     //-----------------------------------------------------------------------
 
-    console.log(`\n\n...................... Vagas mais compatíveis ......................\n`);
+    console.log(`\n\n.......... Vagas mais compatíveis ..........\n`);
 
     // Filtrar apenas os resultados do candidato que possuem percentual numérico
     const resultadosCandidato = resultadoCompatibilidade.filter((resultado) => {
@@ -221,10 +220,10 @@ async function main() {
     }
 
     //-----------------------------------------------------------------------
-    // RECOMENDAÇÕES DE ESTUDO (RF07) (*******AJUSTAR*******)
+    // RECOMENDAÇÕES DE ESTUDO (RF07)
     //-----------------------------------------------------------------------
 
-    console.log(`\n\n...................... Recomendações de estudo ......................\n`);
+    console.log(`\n\n.......... Recomendações de estudo ..........\n`);
 
     // Verificar quantas vagas o candidato atende 100%
     const vagasCompletas = resultadosCandidato.filter((vagaCompleta) => {
@@ -290,13 +289,13 @@ async function main() {
     });
 
     //-----------------------------------------------------
-    // EXIBIR O PLANO DE ESTUDOS (*******AJUSTAR*******)
+    // EXIBIR O PLANO DE ESTUDOS
     //-----------------------------------------------------
 
     // Mostrar o candidato e a quantidade de vagas avaliadas
-    console.log("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+    console.log("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
     console.log(`📚 PLANO DE ESTUDOS — ${candidato.nome} ${candidato.sobrenome}`);
-    console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+    console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
 
     console.log(`\n📊 Analisamos ${resultadosCandidato.length} vagas para o seu perfil.`);
 
@@ -356,9 +355,21 @@ async function main() {
     } else if (recomendacoes.length === 0) {
       console.log("\n🎉 Parabéns! Você já possui todas as habilidades exigidas pelas vagas avaliadas!");
     }
+
+    //-----------------------------------------------------
+    // RETORNAR RESULTADOS
+    //-----------------------------------------------------
+
+    return {
+      resultadoCompatibilidade, // resultado da comparação com cada vaga
+      melhoresVagas, // todas as vagas empatadas no maior percentual
+      recomendacoes, // habilidades que faltam e que o candidato pode estudar
+      totalComparacoes: contadorComparacoes.consultar(), // inclui vagas sem requisitos
+      totalVagasAvaliaveis: resultadosCandidato.length, // conta só as vagas com percentual calculado
+    };
   } catch (e) {
     console.log("Erro:\n" + e);
   }
 }
 
-main();
+main().then((analise) => console.log(analise));
