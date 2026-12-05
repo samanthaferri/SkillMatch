@@ -22,52 +22,55 @@
 
     <!-- Formulário -->
     <section id="tela-perfil">
-      <h2>Perfil</h2>
-      <h5>Preencha seus dados para receber uma análise</h5>
+      <form action="" class="perfil-form">
+        <h2>Perfil</h2>
+        <h5>Preencha seus dados para receber uma análise</h5>
+        <div class="form-field">
+          <label for="nomeUsuario">Nome completo</label>
+          <input
+            class="form-input"
+            type="text"
+            name="nome"
+            id="nomeUsuario"
+            placeholder="Como podemos te chamar?"
+            required
+          />
+        </div>
 
-      <form action="">
-        <label for="nomeUsuario">Nome completo</label>
-        <input
-          class="form-input"
-          type="text"
-          name="nome"
-          id="nomeUsuario"
-          placeholder="Como podemos te chamar?"
-          required
-        />
-        <br />
+        <div class="form-field">
+          <label for="areaInteresse">Área de interesse</label>
+          <input
+            class="form-input"
+            type="text"
+            name="areaInteresse"
+            id="areaInteresse"
+            placeholder="Em qual área você quer atuar?"
+            required
+          />
+        </div>
 
-        <label for="areaInteresse">Área de interesse</label>
-        <input
-          class="form-input"
-          type="text"
-          name="areaInteresse"
-          id="areaInteresse"
-          placeholder="Em qual área você quer atuar?"
-          required
-        />
-        <br />
+        <div class="form-field">
+          <label for="tempoExperiencia">Tempo de experiência (anos)</label>
+          <input
+            class="form-input"
+            type="number"
+            name="tempoExperiencia"
+            id="tempoExperiencia"
+            placeholder="Quantos anos de experiência você tem? Ex.: 2"
+            required
+          />
+        </div>
 
-        <label for="tempoExperiencia">Tempo de experiência (anos)</label>
-        <input
-          class="form-input"
-          type="number"
-          name="tempoExperiencia"
-          id="tempoExperiencia"
-          placeholder="Quantos anos de experiência você tem? Ex.: 2"
-          required
-        />
-
-        <br />
-        <label for="localizacao">Localização</label>
-        <input
-          class="form-input"
-          type="text"
-          name="localizacao"
-          id="localizacao"
-          placeholder="Em qual cidade você mora? (opcional)"
-        />
-        <br />
+        <div class="form-field">
+          <label for="localizacao">Localização</label>
+          <input
+            class="form-input"
+            type="text"
+            name="localizacao"
+            id="localizacao"
+            placeholder="Em qual cidade você mora? (opcional)"
+          />
+        </div>
 
         <br />
         <hr />
@@ -83,6 +86,7 @@
           <input type="checkbox" id="ofertas" name="ofertas" value="sim" />
           <label for="ofertas">HTML</label>
         </fieldset>
+        <hr />
 
         <button type="button" class="btn primary">Salvar e ver análise</button>
         <button type="button" class="btn outline">Cancelar</button>

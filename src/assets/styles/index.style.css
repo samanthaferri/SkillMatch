@@ -229,8 +229,8 @@
 
 body {
   margin: 0;
-  background-color: var(--color-background);
-  color: var(--color-text);
+  background-color: var(--color-background-canvas);
+  color: var(--color-text-primary);
   font-family: var(--font-family-base);
   font-size: 1rem;
   line-height: 1.5;
@@ -269,29 +269,61 @@ textarea {
     incluindo variantes e estados como hover, desabilitado e erro. */
 /* ----------------------------------------------------------------------------- */
 
+/* -------- inputs -------- */
+
+/* Estutura do input */
+.form-field {
+  display: grid;
+  gap: 8px;
+}
+
+/* Mensagem informativa abaixo do input */
+.form-hint {
+  font-size: 12px;
+  color: var(--color-violet-muted);
+}
+
+/* Input padrão */
 .form-input {
-  color: var(--color-text);
+  background-color: var(--color-surface-default);
   border: 1px solid var(--color-border-default);
   border-radius: 12px;
+  color: var(--color-text-primary);
   font-size: 14px;
-  background-color: var(--color-surface-default);
   padding: 12px;
+  height: 50px;
 }
-/* :focus -> Foco ao clicar ou navegar pelo teclado
-:disabled -> Campo desabilitado pelo atributo disabled no HTML
-[aria-invalid="true"] ->  Campo marcado como inválido depois da validação. */
-/*     .form-input,
-.form-select,
-.form-textarea  
 
-- Padrão — .form-input
-- Preenchido — .is-filled
-- Foco — :focus
-- Erro — aria-invalid="true"
-- Sucesso — .is-success
-- Desabilitado — :disabled
-Texto de apoio ou mensagem abaixo do campo — .form-helper
-*/
+.form-input:placeholder {
+  color: var(--color-violet-muted);
+}
+
+/* Campo de texto preenchido */
+.form-input[placeholder]:not(:placeholder-shown) {
+  border-color: var(--color-border-control);
+}
+
+/* Input com foco */
+.form-input:focus {
+  outline: 2px solid var(--color-border-focus);
+}
+
+/* Input com erro */
+.form-input[aria-invalid="true"]:enabled {
+  border-color: var(--color-border-error);
+}
+
+.form-input[aria-invalid="true"] + .form-hint {
+  color: var(--color-text-error);
+}
+
+/* Input desabilitado */
+.form-input:disabled {
+  background-color: var(--color-action-disabled-background);
+  color: var(--color-action-disabled-content);
+}
+
+/* -------- buttons -------- */
 
 /* Base dos botões*/
 .btn {
@@ -308,6 +340,11 @@ Texto de apoio ou mensagem abaixo do campo — .form-helper
 .btn:disabled {
   background-color: var(--color-action-disabled-background);
   color: var(--color-action-disabled-content);
+}
+
+/* Botão em foco */
+.btn:focus {
+  outline: 2px solid var(--color-border-focus);
 }
 
 /* Primário — fundo rosa e texto branco */
@@ -363,6 +400,14 @@ Texto de apoio ou mensagem abaixo do campo — .form-helper
 /*  PARTE 5: TELA DE PERFIL */
 /*  Organiza os campos, a lista de habilidades e as ações do formulário. */
 /* ----------------------------------------------------------------------------- */
+
+/* Estutura do input */
+.perfil-form {
+  border-radius: 16px;
+  background-color: var(--color-surface-default);
+  padding: 32px;
+  gap: 24px;
+}
 
 /* ----------------------------------------------------------------------------- */
 /*  PARTE 6: TELA PRINCIPAL */
