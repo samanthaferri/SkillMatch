@@ -82,6 +82,225 @@ function criarContadorComparacoes() {
 }
 
 //-----------------------------------------------------------------------
+// ANALISAR PERFIL: CANDIDATO E VAGAS
+//-----------------------------------------------------------------------
+function analisarPerfil(candidato, listaVagas) {
+  const resultadoCompatibilidade = [];
+  const contadorComparacoes = criarContadorComparacoes();
+
+  analisarCompatibilidades(candidato, listaVagas, (resultado) => {
+    resultadoCompatibilidade.push(resultado);
+    contadorComparacoes.registrar();
+  });
+
+  //-----------------------------------------------------------------------
+  // ENCONTRAR AS VAGAS MAIS COMPATÍVEIS (RF06)
+  //-----------------------------------------------------------------------
+
+  console.log(`\n\n.......... Vagas mais compatíveis ..........\n`);
+
+  // Filtrar apenas os resultados do candidato que possuem percentual numérico
+  const resultadosCandidato = resultadoCompatibilidade.filter((resultado) => {
+    return typeof resultado.compatibilidade.percentual === "number";
+  });
+
+  // Procurar a maior compatibilidade até encontrar 100% ou terminar a lista
+  let maiorPercentual = 0;
+  let indice = 0;
+
+  while (indice < resultadosCandidato.length && maiorPercentual < 100) {
+    const percentual = resultadosCandidato[indice].compatibilidade.percentual;
+
+    if (percentual > maiorPercentual) {
+      maiorPercentual = percentual;
+    }
+
+    indice++;
+  }
+
+  // Encontrar todas as vagas com o maior percentual, incluindo possíveis empates
+  const melhoresVagas = resultadosCandidato.filter((resultado) => {
+    return resultado.compatibilidade.percentual === maiorPercentual;
+  });
+
+  // Mostrar as vagas mais compatíveis para o candidato
+  console.log(`\n🏆 Melhores vagas para ${candidato.nome} ${candidato.sobrenome}:`);
+
+  if (melhoresVagas.length > 0) {
+    melhoresVagas.forEach((resultado) => {
+      console.log(`● ${resultado.vaga} (${resultado.compatibilidade.percentual}% de compatibilidade)`);
+      console.log(`  Empresa: ${resultado.empresa}`);
+    });
+  } else {
+    console.log("  Nenhuma vaga pôde ser avaliada.");
+  }
+
+  // Encontrar as vagas que não possuem requisitos cadastrados
+  const vagasNaoAvaliaveis = resultadoCompatibilidade.filter((resultado) => {
+    return resultado.compatibilidade.percentual === "Não avaliável";
+  });
+
+  // Mostrar as vagas não avaliáveis separadamente
+  if (vagasNaoAvaliaveis.length > 0) {
+    console.log(`\n❌ Vagas não avaliáveis ${candidato.nome} ${candidato.sobrenome}:`);
+
+    vagasNaoAvaliaveis.forEach((resultado) => {
+      console.log(`● ${resultado.vaga} (Sem requisitos cadastrados)`);
+      console.log(`  Empresa: ${resultado.empresa}`);
+    });
+  }
+
+  //-----------------------------------------------------------------------
+  // RECOMENDAÇÕES DE ESTUDO (RF07)
+  //-----------------------------------------------------------------------
+
+  console.log(`\n\n.......... Recomendações de estudo ..........\n`);
+
+  // Verificar quantas vagas o candidato atende 100%
+  const vagasCompletas = resultadosCandidato.filter((vagaCompleta) => {
+    return vagaCompleta.compatibilidade.percentual === 100;
+  });
+
+  // Criar um array para guardar as habilidades recomendadas
+  const recomendacoes = [];
+
+  // Percorrer as vagas avaliadas do candidato
+  resultadosCandidato.forEach((resultado) => {
+    // Percorrer as habilidades que faltam em cada vaga
+    resultado.requisitosNaoAtendidos.forEach((habilidade) => {
+      // Verificar se a habilidade já está nas recomendações
+      let habilidadeEncontrada = recomendacoes.find((item) => {
+        return item.habilidade.toLowerCase() === habilidade.toLowerCase();
+      });
+
+      // Adicionar a habilidade somente se ainda não existir
+      if (!habilidadeEncontrada) {
+        // Criar um objeto para guardar a habilidade e as vagas que a exigem
+        habilidadeEncontrada = {
+          habilidade: habilidade,
+          vagas: [],
+        };
+
+        // Adicionar o objeto criado ao array de recomendações
+        recomendacoes.push(habilidadeEncontrada);
+      }
+
+      // Guardar a vaga relacionada à habilidade encontrada
+      habilidadeEncontrada.vagas.push({
+        cargo: resultado.vaga,
+        empresa: resultado.empresa,
+        percentual: resultado.compatibilidade.percentual,
+      });
+    });
+  });
+
+  // Descobrir a maior compatibilidade relacionada a cada habilidade
+  recomendacoes.forEach((recomendacao) => {
+    let maiorCompatibilidade = 0;
+
+    // Percorrer as vagas relacionadas à habilidade
+    recomendacao.vagas.forEach((vaga) => {
+      if (vaga.percentual > maiorCompatibilidade) {
+        maiorCompatibilidade = vaga.percentual;
+      }
+    });
+
+    // Guardar o maior percentual no objeto da recomendação
+    recomendacao.maiorCompatibilidade = maiorCompatibilidade;
+  });
+
+  // Priorizar as habilidades que faltam em mais vagas
+  recomendacoes.sort((a, b) => {
+    if (a.vagas.length !== b.vagas.length) {
+      return b.vagas.length - a.vagas.length;
+    }
+
+    // Em caso de empate, priorizar a habilidade ligada à vaga mais compatível
+    return b.maiorCompatibilidade - a.maiorCompatibilidade;
+  });
+
+  //-----------------------------------------------------
+  // EXIBIR O PLANO DE ESTUDOS
+  //-----------------------------------------------------
+
+  // Mostrar o candidato e a quantidade de vagas avaliadas
+  console.log("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+  console.log(`📚 PLANO DE ESTUDOS — ${candidato.nome} ${candidato.sobrenome}`);
+  console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+
+  console.log(`\n📊 Analisamos ${resultadosCandidato.length} vagas para o seu perfil.`);
+
+  // Mostrar uma mensagem se o candidato atender 100% de alguma vaga
+  if (vagasCompletas.length > 0) {
+    const textoVaga = vagasCompletas.length === 1 ? "vaga" : "vagas";
+
+    console.log(`✅ Você já atende 100% dos requisitos de ${vagasCompletas.length} ${textoVaga}!`);
+  }
+
+  // Separar as habilidades recomendadas por prioridade
+
+  // Alta prioridade: habilidades que faltam em vagas com compatibilidade de 80% ou mais
+  const prioridadeAlta = recomendacoes.filter((item) => {
+    return item.maiorCompatibilidade >= 80;
+  });
+
+  // Média prioridade: habilidades que faltam em vagas com compatibilidade de 50% a 79%
+  const prioridadeMedia = recomendacoes.filter((item) => {
+    return item.maiorCompatibilidade >= 50 && item.maiorCompatibilidade < 80;
+  });
+
+  // Complementar: habilidades que faltam em vagas com compatibilidade abaixo de 50%
+  const prioridadeComplementar = recomendacoes.filter((item) => {
+    return item.maiorCompatibilidade < 50;
+  });
+
+  // Remover grupos vazios para que a primeira prioridade disponível seja o foco principal
+  const gruposPrioridade = [
+    prioridadeAlta,
+    prioridadeMedia,
+    prioridadeComplementar,
+  ].filter((grupo) => {
+    return grupo.length > 0;
+  });
+
+  // Os títulos indicam a ordem do plano de estudos, não as faixas de percentual
+  const titulosPrioridade = [
+    "🎯 FOCO PRINCIPAL",
+    "📖 PRÓXIMOS PASSOS",
+    "🌱 PARA IR ALÉM",
+  ];
+
+  // Exibir apenas os grupos que possuem habilidades recomendadas
+  gruposPrioridade.forEach((grupo, indice) => {
+    console.log(`\n${titulosPrioridade[indice]}`);
+
+    // Exibir as habilidades de cada grupo
+    grupo.forEach((item) => {
+      console.log(`   • ${item.habilidade}`);
+    });
+  });
+
+  // Tratar situações em que não existem recomendações de estudo
+  if (resultadosCandidato.length === 0) {
+    console.log("\n⚠️ Não há vagas com requisitos avaliáveis para gerar recomendações.");
+  } else if (recomendacoes.length === 0) {
+    console.log("\n🎉 Parabéns! Você já possui todas as habilidades exigidas pelas vagas avaliadas!");
+  }
+
+  //-----------------------------------------------------
+  // RETORNAR RESULTADOS
+  //-----------------------------------------------------
+
+  return {
+    resultadoCompatibilidade, // resultado da comparação com cada vaga
+    melhoresVagas, // todas as vagas empatadas no maior percentual
+    recomendacoes, // habilidades que faltam e que o candidato pode estudar
+    totalComparacoes: contadorComparacoes.consultar(), // inclui vagas sem requisitos
+    totalVagasAvaliaveis: resultadosCandidato.length, // conta só as vagas com percentual calculado
+  };
+}
+
+//-----------------------------------------------------------------------
 // EXECUÇÃO PRINCIPAL
 //-----------------------------------------------------------------------
 
@@ -139,234 +358,8 @@ async function main() {
       vaga.mostrarVaga();
     });
 
-    //-----------------------------------------------------------------------
-    // CALCULAR COMPATIBILIDADE
-    //-----------------------------------------------------------------------
-
-    console.log(`\n\n.......... Calculando compatibilidade ..........\n`);
-
-    // Comparar o candidato com todas as vagas e guardar os resultados em um array
-    const resultadoCompatibilidade = [];
-
-    // Criar um contador para registrar as comparações realizadas
-    const contadorComparacoes = criarContadorComparacoes();
-
-    // Realizar as comparações utilizando a função com callback
-    analisarCompatibilidades(candidato, listaVagas, (resultado) => {
-      resultadoCompatibilidade.push(resultado);
-
-      // Registrar uma comparação realizada (closure)
-      contadorComparacoes.registrar();
-    });
-
-    // Mostrar a quantidade total de comparações realizadas
-    console.log(`\n📊 Total de comparações realizadas: ${contadorComparacoes.consultar()}`);
-
-    //-----------------------------------------------------------------------
-    // ENCONTRAR AS VAGAS MAIS COMPATÍVEIS (RF06)
-    //-----------------------------------------------------------------------
-
-    console.log(`\n\n.......... Vagas mais compatíveis ..........\n`);
-
-    // Filtrar apenas os resultados do candidato que possuem percentual numérico
-    const resultadosCandidato = resultadoCompatibilidade.filter((resultado) => {
-      return typeof resultado.compatibilidade.percentual === "number";
-    });
-
-    // Procurar a maior compatibilidade até encontrar 100% ou terminar a lista
-    let maiorPercentual = 0;
-    let indice = 0;
-
-    while (indice < resultadosCandidato.length && maiorPercentual < 100) {
-      const percentual = resultadosCandidato[indice].compatibilidade.percentual;
-
-      if (percentual > maiorPercentual) {
-        maiorPercentual = percentual;
-      }
-
-      indice++;
-    }
-
-    // Encontrar todas as vagas com o maior percentual, incluindo possíveis empates
-    const melhoresVagas = resultadosCandidato.filter((resultado) => {
-      return resultado.compatibilidade.percentual === maiorPercentual;
-    });
-
-    // Mostrar as vagas mais compatíveis para o candidato
-    console.log(`\n🏆 Melhores vagas para ${candidato.nome} ${candidato.sobrenome}:`);
-
-    if (melhoresVagas.length > 0) {
-      melhoresVagas.forEach((resultado) => {
-        console.log(`● ${resultado.vaga} (${resultado.compatibilidade.percentual}% de compatibilidade)`);
-        console.log(`  Empresa: ${resultado.empresa}`);
-      });
-    } else {
-      console.log("  Nenhuma vaga pôde ser avaliada.");
-    }
-
-    // Encontrar as vagas que não possuem requisitos cadastrados
-    const vagasNaoAvaliaveis = resultadoCompatibilidade.filter((resultado) => {
-      return resultado.compatibilidade.percentual === "Não avaliável";
-    });
-
-    // Mostrar as vagas não avaliáveis separadamente
-    if (vagasNaoAvaliaveis.length > 0) {
-      console.log(`\n❌ Vagas não avaliáveis ${candidato.nome} ${candidato.sobrenome}:`);
-
-      vagasNaoAvaliaveis.forEach((resultado) => {
-        console.log(`● ${resultado.vaga} (Sem requisitos cadastrados)`);
-        console.log(`  Empresa: ${resultado.empresa}`);
-      });
-    }
-
-    //-----------------------------------------------------------------------
-    // RECOMENDAÇÕES DE ESTUDO (RF07)
-    //-----------------------------------------------------------------------
-
-    console.log(`\n\n.......... Recomendações de estudo ..........\n`);
-
-    // Verificar quantas vagas o candidato atende 100%
-    const vagasCompletas = resultadosCandidato.filter((vagaCompleta) => {
-      return vagaCompleta.compatibilidade.percentual === 100;
-    });
-
-    // Criar um array para guardar as habilidades recomendadas
-    const recomendacoes = [];
-
-    // Percorrer as vagas avaliadas do candidato
-    resultadosCandidato.forEach((resultado) => {
-      // Percorrer as habilidades que faltam em cada vaga
-      resultado.requisitosNaoAtendidos.forEach((habilidade) => {
-        // Verificar se a habilidade já está nas recomendações
-        let habilidadeEncontrada = recomendacoes.find((item) => {
-          return item.habilidade.toLowerCase() === habilidade.toLowerCase();
-        });
-
-        // Adicionar a habilidade somente se ainda não existir
-        if (!habilidadeEncontrada) {
-          // Criar um objeto para guardar a habilidade e as vagas que a exigem
-          habilidadeEncontrada = {
-            habilidade: habilidade,
-            vagas: [],
-          };
-
-          // Adicionar o objeto criado ao array de recomendações
-          recomendacoes.push(habilidadeEncontrada);
-        }
-
-        // Guardar a vaga relacionada à habilidade encontrada
-        habilidadeEncontrada.vagas.push({
-          cargo: resultado.vaga,
-          empresa: resultado.empresa,
-          percentual: resultado.compatibilidade.percentual,
-        });
-      });
-    });
-
-    // Descobrir a maior compatibilidade relacionada a cada habilidade
-    recomendacoes.forEach((recomendacao) => {
-      let maiorCompatibilidade = 0;
-
-      // Percorrer as vagas relacionadas à habilidade
-      recomendacao.vagas.forEach((vaga) => {
-        if (vaga.percentual > maiorCompatibilidade) {
-          maiorCompatibilidade = vaga.percentual;
-        }
-      });
-
-      // Guardar o maior percentual no objeto da recomendação
-      recomendacao.maiorCompatibilidade = maiorCompatibilidade;
-    });
-
-    // Priorizar as habilidades que faltam em mais vagas
-    recomendacoes.sort((a, b) => {
-      if (a.vagas.length !== b.vagas.length) {
-        return b.vagas.length - a.vagas.length;
-      }
-
-      // Em caso de empate, priorizar a habilidade ligada à vaga mais compatível
-      return b.maiorCompatibilidade - a.maiorCompatibilidade;
-    });
-
-    //-----------------------------------------------------
-    // EXIBIR O PLANO DE ESTUDOS
-    //-----------------------------------------------------
-
-    // Mostrar o candidato e a quantidade de vagas avaliadas
-    console.log("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-    console.log(`📚 PLANO DE ESTUDOS — ${candidato.nome} ${candidato.sobrenome}`);
-    console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-
-    console.log(`\n📊 Analisamos ${resultadosCandidato.length} vagas para o seu perfil.`);
-
-    // Mostrar uma mensagem se o candidato atender 100% de alguma vaga
-    if (vagasCompletas.length > 0) {
-      const textoVaga = vagasCompletas.length === 1 ? "vaga" : "vagas";
-
-      console.log(`✅ Você já atende 100% dos requisitos de ${vagasCompletas.length} ${textoVaga}!`);
-    }
-
-    // Separar as habilidades recomendadas por prioridade
-
-    // Alta prioridade: habilidades que faltam em vagas com compatibilidade de 80% ou mais
-    const prioridadeAlta = recomendacoes.filter((item) => {
-      return item.maiorCompatibilidade >= 80;
-    });
-
-    // Média prioridade: habilidades que faltam em vagas com compatibilidade de 50% a 79%
-    const prioridadeMedia = recomendacoes.filter((item) => {
-      return item.maiorCompatibilidade >= 50 && item.maiorCompatibilidade < 80;
-    });
-
-    // Complementar: habilidades que faltam em vagas com compatibilidade abaixo de 50%
-    const prioridadeComplementar = recomendacoes.filter((item) => {
-      return item.maiorCompatibilidade < 50;
-    });
-
-    // Remover grupos vazios para que a primeira prioridade disponível seja o foco principal
-    const gruposPrioridade = [
-      prioridadeAlta,
-      prioridadeMedia,
-      prioridadeComplementar,
-    ].filter((grupo) => {
-      return grupo.length > 0;
-    });
-
-    // Os títulos indicam a ordem do plano de estudos, não as faixas de percentual
-    const titulosPrioridade = [
-      "🎯 FOCO PRINCIPAL",
-      "📖 PRÓXIMOS PASSOS",
-      "🌱 PARA IR ALÉM",
-    ];
-
-    // Exibir apenas os grupos que possuem habilidades recomendadas
-    gruposPrioridade.forEach((grupo, indice) => {
-      console.log(`\n${titulosPrioridade[indice]}`);
-
-      // Exibir as habilidades de cada grupo
-      grupo.forEach((item) => {
-        console.log(`   • ${item.habilidade}`);
-      });
-    });
-
-    // Tratar situações em que não existem recomendações de estudo
-    if (resultadosCandidato.length === 0) {
-      console.log("\n⚠️ Não há vagas com requisitos avaliáveis para gerar recomendações.");
-    } else if (recomendacoes.length === 0) {
-      console.log("\n🎉 Parabéns! Você já possui todas as habilidades exigidas pelas vagas avaliadas!");
-    }
-
-    //-----------------------------------------------------
-    // RETORNAR RESULTADOS
-    //-----------------------------------------------------
-
-    return {
-      resultadoCompatibilidade, // resultado da comparação com cada vaga
-      melhoresVagas, // todas as vagas empatadas no maior percentual
-      recomendacoes, // habilidades que faltam e que o candidato pode estudar
-      totalComparacoes: contadorComparacoes.consultar(), // inclui vagas sem requisitos
-      totalVagasAvaliaveis: resultadosCandidato.length, // conta só as vagas com percentual calculado
-    };
+    //retornar resultado
+    return analisarPerfil(candidato, listaVagas);
   } catch (e) {
     console.log("Erro:\n" + e);
   }
