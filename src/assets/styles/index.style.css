@@ -294,7 +294,7 @@ textarea {
   height: 50px;
 }
 
-.form-input:placeholder {
+.form-input::placeholder {
   color: var(--color-violet-muted);
 }
 
@@ -336,64 +336,68 @@ textarea {
   font-size: 16px;
 }
 
-/* Botão desabilitado */
-.btn:disabled {
-  background-color: var(--color-action-disabled-background);
-  color: var(--color-action-disabled-content);
-}
-
 /* Botão em foco */
 .btn:focus {
   outline: 2px solid var(--color-border-focus);
 }
 
-/* Primário — fundo rosa e texto branco */
+/* Primário: fundo rosa e texto branco */
 .btn.primary {
   background-color: var(--color-action-primary-background);
   color: var(--color-action-primary-content);
 }
-.btn.primary:hover {
+.btn.primary:hover:enabled {
   background-color: var(--color-action-primary-hover);
   color: var(--color-action-primary-hover-content);
 }
 
-/* Secundário — fundo violeta e texto branco */
+/* Secundário: fundo violeta e texto branco */
 .btn.secondary {
   background-color: var(--color-action-secondary-background);
   color: var(--color-action-secondary-content);
 }
-.btn.secondary:hover {
+.btn.secondary:hover:enabled {
   background-color: var(--color-action-secondary-hover);
   color: var(--color-action-secondary-hover-content);
 }
 
-/* Contorno — fundo transparente e borda visível */
+/* Contorno: fundo transparente e borda visível */
 .btn.outline {
   border: 1px solid var(--color-border-control);
   background-color: var(--color-background-canvas);
   color: var(--color-text-primary);
 }
-.btn.outline:hover {
+.btn.outline:hover:enabled {
   background-color: var(--color-background-subtle);
 }
 
-/* Sutil — fundo rosa suave e texto rosa escuro */
+/* Sutil: fundo rosa suave e texto rosa escuro */
 .btn.subtle {
   background-color: var(--color-action-subtle-background);
   color: var(--color-action-subtle-content);
 }
-.btn.subtle:hover {
+.btn.subtle:hover:enabled {
   background-color: var(--color-action-subtle-hover);
 }
 
-/* Botão de ícone — formato quadrado e ícone centralizado */
+/* Botão de ícone: formato quadrado e ícone centralizado */
 .btn.icon {
   border: 1px solid var(--color-border-control);
   background-color: var(--color-background-canvas);
   color: var(--color-icon-primary);
+  display: grid;
+  padding: 0px;
+  width: 50px;
+  place-items: center;
 }
-.btn.icon:hover {
+.btn.icon:hover:enabled {
   background-color: var(--color-background-subtle);
+}
+
+/* Botão desabilitado */
+.btn:disabled {
+  background-color: var(--color-action-disabled-background);
+  color: var(--color-action-disabled-content);
 }
 
 /* ----------------------------------------------------------------------------- */
@@ -403,6 +407,7 @@ textarea {
 
 /* Estutura do input */
 .perfil-form {
+  display: grid;
   border-radius: 16px;
   background-color: var(--color-surface-default);
   padding: 32px;
