@@ -91,7 +91,7 @@
   /* Cores semânticas: ações */
   /* Use background no fundo e content no texto e ícone.*/
   --color-action-primary-background: var(--color-pink-450);
-  --color-action-primary-content: var(--color-neutral-ink);
+  --color-action-primary-content: var(--color-neutral-white);
   --color-action-primary-hover: var(--color-pink-700);
   --color-action-primary-hover-content: var(--color-neutral-white);
 
@@ -150,7 +150,8 @@
 }
 
 /* Ative este tema com data-theme="dark" no <html>.
-   Declare aqui apenas os valores semânticos que mudam. */
+   Apenas os valores semânticos que mudam. */
+
 :root[data-theme="dark"] {
   color-scheme: dark;
 
@@ -217,13 +218,42 @@
 
 /* ----------------------------------------------------------------------- */
 /*  PARTE 2: ESTILOS BASE */
-/*  Aplica os padrões globais de tipografia, fundo e foco por teclado.
+/*  Aplica os padrões globais de tipografia, fundo e foco por teclado. */
 /* ----------------------------------------------------------------------- */
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
+  margin: 0;
   background-color: var(--color-background);
   color: var(--color-text);
   font-family: var(--font-family-base);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 /* ----------------------------------------------------------------------------- */
@@ -237,6 +267,7 @@ body {
 /*  Define a aparência, as variantes e os estados dos componentes da interface. 
     Estilo de botões, campos, badges, alertas e cards de vaga, 
     incluindo variantes e estados como hover, desabilitado e erro. */
+/* ----------------------------------------------------------------------------- */
 
 .form-input {
   color: var(--color-text);
@@ -261,7 +292,72 @@ body {
 - Desabilitado — :disabled
 Texto de apoio ou mensagem abaixo do campo — .form-helper
 */
-/* ----------------------------------------------------------------------------- */
+
+/* Base dos botões*/
+.btn {
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  padding: 12px 16px;
+  text-align: center;
+  height: 50px;
+  font-size: 16px;
+}
+
+/* Botão desabilitado */
+.btn:disabled {
+  background-color: var(--color-action-disabled-background);
+  color: var(--color-action-disabled-content);
+}
+
+/* Primário — fundo rosa e texto branco */
+.btn.primary {
+  background-color: var(--color-action-primary-background);
+  color: var(--color-action-primary-content);
+}
+.btn.primary:hover {
+  background-color: var(--color-action-primary-hover);
+  color: var(--color-action-primary-hover-content);
+}
+
+/* Secundário — fundo violeta e texto branco */
+.btn.secondary {
+  background-color: var(--color-action-secondary-background);
+  color: var(--color-action-secondary-content);
+}
+.btn.secondary:hover {
+  background-color: var(--color-action-secondary-hover);
+  color: var(--color-action-secondary-hover-content);
+}
+
+/* Contorno — fundo transparente e borda visível */
+.btn.outline {
+  border: 1px solid var(--color-border-control);
+  background-color: var(--color-background-canvas);
+  color: var(--color-text-primary);
+}
+.btn.outline:hover {
+  background-color: var(--color-background-subtle);
+}
+
+/* Sutil — fundo rosa suave e texto rosa escuro */
+.btn.subtle {
+  background-color: var(--color-action-subtle-background);
+  color: var(--color-action-subtle-content);
+}
+.btn.subtle:hover {
+  background-color: var(--color-action-subtle-hover);
+}
+
+/* Botão de ícone — formato quadrado e ícone centralizado */
+.btn.icon {
+  border: 1px solid var(--color-border-control);
+  background-color: var(--color-background-canvas);
+  color: var(--color-icon-primary);
+}
+.btn.icon:hover {
+  background-color: var(--color-background-subtle);
+}
 
 /* ----------------------------------------------------------------------------- */
 /*  PARTE 5: TELA DE PERFIL */
