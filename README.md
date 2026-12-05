@@ -110,6 +110,7 @@ As recomendações são separadas em três faixas:
 | Abaixo de 50%                       | Complementar |
 
 Na apresentação, os grupos aparecem como **🎯 Foco principal**, **📖 Próximos passos** e **🌱 Para ir além**.
+Dentro de cada grupo, aparecem primeiro as habilidades que faltam em mais vagas. Em caso de empate, vem primeiro a habilidade associada à vaga de maior compatibilidade.
 
 Os grupos vazios não são exibidos. Os títulos representam a ordem das recomendações disponíveis: o primeiro grupo com habilidades é apresentado como Foco principal, mesmo que pertença originalmente à faixa média ou complementar.
 
