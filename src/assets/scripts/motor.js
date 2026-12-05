@@ -84,6 +84,7 @@ function criarContadorComparacoes() {
 //-----------------------------------------------------------------------
 // ANALISAR PERFIL: CANDIDATO E VAGAS
 //-----------------------------------------------------------------------
+
 function analisarPerfil(candidato, listaVagas) {
   const resultadoCompatibilidade = [];
   const contadorComparacoes = criarContadorComparacoes();
@@ -94,7 +95,7 @@ function analisarPerfil(candidato, listaVagas) {
   });
 
   //-----------------------------------------------------------------------
-  // ENCONTRAR AS VAGAS MAIS COMPATÍVEIS (RF06)
+  // ENCONTRAR AS VAGAS MAIS COMPATÍVEIS
   //-----------------------------------------------------------------------
 
   console.log(`\n\n.......... Vagas mais compatíveis ..........\n`);
@@ -151,7 +152,7 @@ function analisarPerfil(candidato, listaVagas) {
   }
 
   //-----------------------------------------------------------------------
-  // RECOMENDAÇÕES DE ESTUDO (RF07)
+  // RECOMENDAÇÕES DE ESTUDO
   //-----------------------------------------------------------------------
 
   console.log(`\n\n.......... Recomendações de estudo ..........\n`);
