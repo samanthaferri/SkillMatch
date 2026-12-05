@@ -4,6 +4,7 @@
 
 class Vaga {
   constructor(
+    id,
     cargo,
     empresa,
     requisitos,
@@ -11,6 +12,7 @@ class Vaga {
     areaVaga,
     valeRefeicao
   ) {
+    this.id = id;
     this.cargo = cargo;
     this.empresa = empresa;
     this.requisitos = requisitos;
@@ -127,6 +129,7 @@ class Vaga {
     const resultadoCompatibilidade = {
       candidato: candidato,
       vaga: this.cargo,
+      id: this.id,
       empresa: this.empresa,
       requisitos: this.requisitos,
       requisitosAtendidos: possui,
