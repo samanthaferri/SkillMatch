@@ -11,7 +11,7 @@ export function carregarTema() {
   if (temaSalvo === "dark") {
     return "dark";
   }
-  return light;
+  return "light";
 }
 
 export function salvarTema(tema) {
