@@ -330,7 +330,7 @@ textarea {
 /* Mensagem informativa abaixo do input */
 .form-hint {
   font-size: 12px;
-  color: var(--color-violet-muted);
+  color: var(--color-text-secondary);
 }
 
 /* Input padrão */
@@ -511,6 +511,16 @@ textarea {
   gap: 24px;
 }
 
+.perfil-titulo {
+  color: var(--color-text-primary);
+  margin: 0 0 8px;
+  padding: 0;
+  line-height: 1.25;
+}
+.perfil-descricao {
+  color: var(--color-text-secondary);
+}
+
 .perfil-habilidades {
   margin: 0;
   padding: 0;
@@ -518,22 +528,19 @@ textarea {
   min-inline-size: 0;
 }
 
-.perfil-habilidades legend {
-  padding: 0;
-  margin-bottom: 8px;
-  font-size: 20px;
+.perfil-habilidades .perfil-titulo {
+  font-size: 1.25rem;
   font-weight: 600;
 }
-
-.perfil-habilidades p {
-  color: var(--color-text-secondary);
-  margin: 0 0 16px;
+.perfil-habilidades > .perfil-descricao {
+  margin-bottom: 16px;
 }
 
 .habilidade-adicionar {
   display: flex;
   align-items: flex-end;
   gap: 8px;
+  margin-top: 24px;
   margin-bottom: 20px;
 }
 

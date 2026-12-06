@@ -15,8 +15,8 @@
       <div class="header-conteudo">
         <div class="brand">
           <!--  mascote com logo -->
-          <img class="mascote" src="./assets/img/skillmatch logo.png" alt="mascote do skillmatch" />
-          <span class="brand-nome">skill<span class="match">match</span></span>
+          <img class="mascote" src="./assets/img/skillmatch logo.png" alt="pinguim mascote do skillmatch" />
+          <h1 class="brand-nome">skill<span class="match">match</span></h1>
         </div>
 
         <!-- botão para mudar de tema -->
@@ -29,9 +29,9 @@
     <!-- Formulário -->
     <section id="tela-perfil">
       <form action="" class="perfil-form">
-        <div>
-          <h2>Perfil</h2>
-          <p>Preencha seus dados para receber uma análise</p>
+        <div class="perfil-intro">
+          <h2 class="perfil-titulo">Perfil</h2>
+          <p class="perfil-descricao">Preencha seus dados para receber uma análise</p>
         </div>
         <div class="form-field">
           <label for="nomeUsuario">Nome completo</label>
@@ -40,9 +40,11 @@
             type="text"
             name="nome"
             id="nomeUsuario"
+            aria-describedby="nomeUsuario-msg"
             placeholder="Como podemos te chamar?"
             required
           />
+          <p class="form-hint" id="nomeUsuario-msg" hidden></p>
         </div>
 
         <div class="form-field">
@@ -52,9 +54,11 @@
             type="text"
             name="areaInteresse"
             id="areaInteresse"
+            aria-describedby="areaInteresse-msg"
             placeholder="Em qual área você quer atuar?"
             required
           />
+          <p class="form-hint" id="areaInteresse-msg" hidden></p>
         </div>
 
         <div class="form-field">
@@ -64,32 +68,39 @@
             type="number"
             name="tempoExperiencia"
             id="tempoExperiencia"
-            placeholder="Quantos anos de experiência você tem? Ex.: 2"
+            aria-describedby="tempoExperiencia-msg"
+            min="0"
+            step="any"
+            placeholder="Quantos anos de experiência você tem? Ex.: 2,5"
             required
           />
+          <p class="form-hint" id="tempoExperiencia-msg">Se você ainda não tem experiência, informe 0</p>
         </div>
 
         <div class="form-field">
-          <label for="localizacao">Localização</label>
+          <label for="localizacao">Localização (opcional)</label>
           <input
             class="form-input"
             type="text"
             name="localizacao"
             id="localizacao"
+            aria-describedby="localizacao-msg"
             placeholder="Em qual cidade você mora? (opcional)"
           />
+          <p class="form-hint" id="localizacao-msg" hidden></p>
         </div>
 
         <hr class="divisor" />
 
         <fieldset class="perfil-habilidades">
-          <legend>Habilidades</legend>
-          <p>Marque as opções da lista ou digite outra habilidade</p>
+          <legend class="perfil-titulo">Habilidades</legend>
+          <p class="perfil-descricao">Marque as opções da lista ou digite outra habilidade</p>
 
           <div class="habilidade-adicionar">
             <div class="form-field">
-              <label for="habilidade">Inserir habilidade</label>
-              <input class="form-input" type="text" name="habilidade" id="habilidade" placeholder="Ex.: Sass" />
+              <label for="inserirHabilidade">Inserir habilidade</label>
+              <input class="form-input" type="text" name="habilidade" id="inserirHabilidade" placeholder="Ex.: Sass" />
+              <p class="form-hint" id="inserirHabilidade-msg" hidden></p>
             </div>
 
             <button type="button" class="btn subtle">Adicionar</button>
