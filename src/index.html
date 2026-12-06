@@ -80,28 +80,68 @@
           />
         </div>
 
-        <hr />
-        <fieldset>
-          <div>
-            <h3>Habilidades</h3>
-            <p>Marque as opções da lista ou digite outra habilidade.</p>
+        <hr class="divisor" />
+
+        <fieldset class="perfil-habilidades">
+          <legend>Habilidades</legend>
+          <p>Marque as opções da lista ou digite outra habilidade</p>
+
+          <div class="habilidade-adicionar">
+            <div class="form-field">
+              <label for="habilidade">Inserir habilidade</label>
+              <input class="form-input" type="text" name="habilidade" id="habilidade" placeholder="Ex.: Sass" />
+            </div>
+
+            <button type="button" class="btn subtle">Adicionar</button>
           </div>
 
-          <div class="form-field">
-            <label for="habilidade">Inserir habilidade</label>
-            <input class="form-input" type="text" name="habilidade" id="habilidade" placeholder="Ex.: Sass" />
+          <!-- Lista de opções de habilidades pré-definidas -->
+          <div class="habilidades-opcoes">
+            <label class="habilidade-opcao">
+              <input class="form-checkbox" type="checkbox" name="habilidades" value="HTML" /> HTML
+            </label>
+            <label class="habilidade-opcao">
+              <input class="form-checkbox" type="checkbox" name="habilidades" value="CSS" /> CSS
+            </label>
+            <label class="habilidade-opcao">
+              <input class="form-checkbox" type="checkbox" name="habilidades" value="JavaScript" /> JavaScript
+            </label>
+            <label class="habilidade-opcao">
+              <input class="form-checkbox" type="checkbox" name="habilidades" value="Git" /> Git
+            </label>
+            <label class="habilidade-opcao">
+              <input class="form-checkbox" type="checkbox" name="habilidades" value="APIs REST" /> APIs REST
+            </label>
+            <label class="habilidade-opcao">
+              <input class="form-checkbox" type="checkbox" name="habilidades" value="Responsividade" /> Responsividade
+            </label>
+            <label class="habilidade-opcao">
+              <input class="form-checkbox" type="checkbox" name="habilidades" value="Typescript" /> Typescript
+            </label>
+            <label class="habilidade-opcao">
+              <input class="form-checkbox" type="checkbox" name="habilidades" value="React" /> React
+            </label>
+            <label class="habilidade-opcao">
+              <input class="form-checkbox" type="checkbox" name="habilidades" value="Angular" /> Angular
+            </label>
+            <label class="habilidade-opcao">
+              <input class="form-checkbox" type="checkbox" name="habilidades" value="Node.js" /> Node.js
+            </label>
+            <label class="habilidade-opcao">
+              <input class="form-checkbox" type="checkbox" name="habilidades" value="SQL" /> SQL
+            </label>
+            <label class="habilidade-opcao">
+              <input class="form-checkbox" type="checkbox" name="habilidades" value="UX/UI Design" /> UX/UI Design
+            </label>
           </div>
-
-          <button type="button" class="btn subtle">Adicionar</button>
-
-          <input type="checkbox" id="ofertas" name="ofertas" value="sim" />
-          <label for="ofertas">HTML</label>
         </fieldset>
 
-        <hr />
+        <hr class="divisor" />
 
-        <button type="submit" class="btn primary">Salvar e ver análise</button>
-        <button type="button" class="btn outline">Cancelar</button>
+        <div class="perfil-acoes">
+          <button type="submit" class="btn primary">Salvar e ver análise</button>
+          <button type="button" class="btn outline">Cancelar</button>
+        </div>
       </form>
     </section>
 

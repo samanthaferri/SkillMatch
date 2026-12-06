@@ -304,6 +304,13 @@ textarea {
 .brand-nome .match {
   color: var(--color-brand-secondary);
 }
+
+.divisor {
+  width: 100%;
+  margin: 10px 0px;
+  border: 0;
+  border-top: 1px solid var(--color-border-subtle);
+}
 /* ----------------------------------------------------------------------------- */
 /*  PARTE 4: COMPONENTES REUTILIZÁVEIS */
 /*  Define a aparência, as variantes e os estados dos componentes da interface. 
@@ -315,7 +322,8 @@ textarea {
 
 /* Estutura do input */
 .form-field {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 8px;
 }
 
@@ -363,6 +371,7 @@ textarea {
 .form-input:disabled {
   background-color: var(--color-action-disabled-background);
   color: var(--color-action-disabled-content);
+  cursor: default;
 }
 
 /* -------- buttons -------- */
@@ -424,13 +433,14 @@ textarea {
 
 /* Botão de ícone: formato quadrado e ícone centralizado */
 .btn.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid var(--color-border-control);
   background-color: var(--color-background-canvas);
   color: var(--color-icon-primary);
-  display: grid;
   padding: 0px;
   width: 50px;
-  place-items: center;
 }
 .btn.icon:hover:enabled {
   background-color: var(--color-background-subtle);
@@ -440,6 +450,41 @@ textarea {
 .btn:disabled {
   background-color: var(--color-action-disabled-background);
   color: var(--color-action-disabled-content);
+  cursor: default;
+}
+
+/* -------- checkboxes -------- */
+
+.form-checkbox {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex-shrink: 0;
+  border-radius: 4px;
+  border: 1px solid var(--color-border-control);
+  background-color: var(--color-surface-default);
+  cursor: pointer;
+}
+
+.form-checkbox:checked {
+  background-color: var(--color-brand-primary);
+  border-color: var(--color-brand-primary);
+  background-image: url(../icons/Check-white.svg);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 16px;
+}
+
+.form-checkbox:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.form-checkbox:disabled {
+  background-color: var(--color-action-disabled-background);
+  color: var(--color-action-disabled-content);
+  cursor: default;
 }
 
 /* ----------------------------------------------------------------------------- */
@@ -447,13 +492,100 @@ textarea {
 /*  Organiza os campos, a lista de habilidades e as ações do formulário. */
 /* ----------------------------------------------------------------------------- */
 
+#tela-perfil {
+  /* Usa os mesmos 1080px máximos e 16px por lado do cabeçalho. */
+  width: min(1080px, calc(100% - 32px));
+  margin-inline: auto;
+
+  /* Cria o respiro entre a faixa do cabeçalho e o card. */
+  padding-block: 25px;
+}
+
 /* Estutura do input */
 .perfil-form {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   border-radius: 16px;
   background-color: var(--color-surface-default);
-  padding: 32px;
+  padding: 16px;
   gap: 24px;
+}
+
+.perfil-habilidades {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.perfil-habilidades legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.perfil-habilidades p {
+  color: var(--color-text-secondary);
+  margin: 0 0 16px;
+}
+
+.habilidade-adicionar {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.habilidade-adicionar .form-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.habilidade-adicionar .btn {
+  flex-shrink: 0;
+}
+
+.habilidades-opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.habilidade-opcao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 8px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+
+  background-color: var(--color-surface-default);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 12px;
+
+  /* Duas colunas com um espaço de 8px entre elas. */
+  flex-basis: calc((100% - 8px) / 2);
+  min-width: 0;
+}
+
+/* Três colunas em telas maiores, com dois espaços de 8px. */
+@media (min-width: 64rem) {
+  .habilidade-opcao {
+    flex-basis: calc((100% - 16px) / 3);
+  }
+}
+
+.habilidade-opcao:has(.form-checkbox:checked) {
+  background-color: var(--color-background-subtle);
+}
+
+.perfil-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 /* ----------------------------------------------------------------------------- */
@@ -461,3 +593,12 @@ textarea {
 /*   Organiza o painel de resultados e distribui os cards de vaga com Flexbox,
    partindo do layout mobile */
 /* ----------------------------------------------------------------------------- */
+
+#tela-principal {
+  /* Usa os mesmos 1080px máximos e 16px por lado do cabeçalho. */
+  width: min(1080px, calc(100% - 32px));
+  margin-inline: auto;
+
+  /* Cria o respiro entre a faixa do cabeçalho e o card. */
+  padding-block: 25px;
+}
