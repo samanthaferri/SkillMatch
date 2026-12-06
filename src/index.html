@@ -11,20 +11,28 @@
   </head>
 
   <body>
-    <header>
-      <img src="./assets/img/skillmatch logo.png" alt="logo do skillmatch" />
-      <h4>Skillmatch</h4>
+    <header id="header">
+      <div class="header-conteudo">
+        <div class="brand">
+          <!--  mascote com logo -->
+          <img class="mascote" src="./assets/img/skillmatch logo.png" alt="mascote do skillmatch" />
+          <span class="brand-nome">skill<span class="match">match</span></span>
+        </div>
 
-      <button type="button" class="btn icon" aria-label="Ativar tema escuro">
-        <img src="./assets/icons/Dark.svg" alt="" />
-      </button>
+        <!-- botão para mudar de tema -->
+        <button type="button" class="btn icon" aria-label="Ativar tema escuro">
+          <img src="./assets/icons/Dark.svg" alt="" />
+        </button>
+      </div>
     </header>
 
     <!-- Formulário -->
     <section id="tela-perfil">
       <form action="" class="perfil-form">
-        <h2>Perfil</h2>
-        <h5>Preencha seus dados para receber uma análise</h5>
+        <div>
+          <h2>Perfil</h2>
+          <p>Preencha seus dados para receber uma análise</p>
+        </div>
         <div class="form-field">
           <label for="nomeUsuario">Nome completo</label>
           <input
@@ -72,23 +80,27 @@
           />
         </div>
 
-        <br />
         <hr />
-        <br />
         <fieldset>
-          <h3>Habilidades</h3>
-          <h5>Marque as opções da lista ou digite outra habilidade.</h5>
+          <div>
+            <h3>Habilidades</h3>
+            <p>Marque as opções da lista ou digite outra habilidade.</p>
+          </div>
 
-          <label for="habilidade">Inserir habilidade</label>
-          <input class="form-input" type="text" name="habilidade" id="habilidade" placeholder="Ex.: Sass" />
+          <div class="form-field">
+            <label for="habilidade">Inserir habilidade</label>
+            <input class="form-input" type="text" name="habilidade" id="habilidade" placeholder="Ex.: Sass" />
+          </div>
+
           <button type="button" class="btn subtle">Adicionar</button>
 
           <input type="checkbox" id="ofertas" name="ofertas" value="sim" />
           <label for="ofertas">HTML</label>
         </fieldset>
+
         <hr />
 
-        <button type="button" class="btn primary">Salvar e ver análise</button>
+        <button type="submit" class="btn primary">Salvar e ver análise</button>
         <button type="button" class="btn outline">Cancelar</button>
       </form>
     </section>

@@ -262,6 +262,48 @@ textarea {
     nas telas de Perfil e de resultados.  */
 /* ----------------------------------------------------------------------------- */
 
+#header {
+  box-sizing: border-box;
+  height: 84px;
+  padding-inline: 16px;
+  background-color: var(--color-surface-default);
+  border-bottom: 2px solid var(--color-border-subtle);
+}
+
+.header-conteudo {
+  box-sizing: border-box;
+  max-width: 1080px;
+  height: 100%;
+  margin-inline: auto;
+  padding-block: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 100%;
+}
+
+.mascote {
+  max-height: 80%;
+  width: auto;
+}
+
+.brand-nome {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-brand-primary);
+}
+.brand-nome .match {
+  color: var(--color-brand-secondary);
+}
 /* ----------------------------------------------------------------------------- */
 /*  PARTE 4: COMPONENTES REUTILIZÁVEIS */
 /*  Define a aparência, as variantes e os estados dos componentes da interface. 
