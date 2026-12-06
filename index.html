@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skillmatch</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" />
+    <link rel="stylesheet" href="./assets/styles/index.style.css" />
+
+    <script type="module" src="./assets/scripts/main.js"></script>
+  </head>
+
+  <body>
+    <header id="header">
+      <div class="header-conteudo">
+        <div class="brand">
+          <!--  mascote com logo -->
+          <img class="mascote" src="./assets/img/skillmatch logo.png" alt="pinguim mascote do skillmatch" />
+          <h1 class="brand-nome">skill<span class="match">match</span></h1>
+        </div>
+
+        <!-- botão para mudar de tema -->
+        <button type="button" class="btn icon" aria-label="Ativar tema escuro">
+          <img src="./assets/icons/Dark.svg" alt="" />
+        </button>
+      </div>
+    </header>
+
+    <!-- Formulário -->
+    <section id="tela-perfil">
+      <form action="" class="perfil-form">
+        <div class="perfil-intro">
+          <h2 class="perfil-titulo">Perfil</h2>
+          <p class="perfil-descricao">Preencha seus dados para receber uma análise</p>
+        </div>
+        <div class="form-field">
+          <label for="nomeUsuario">Nome completo</label>
+          <input
+            class="form-input"
+            type="text"
+            name="nome"
+            id="nomeUsuario"
+            aria-describedby="nomeUsuario-msg"
+            placeholder="Como podemos te chamar?"
+            required
+          />
+          <p class="form-hint" id="nomeUsuario-msg" hidden></p>
+        </div>
+
+        <div class="form-field">
+          <label for="areaInteresse">Área de interesse</label>
+          <input
+            class="form-input"
+            type="text"
+            name="areaInteresse"
+            id="areaInteresse"
+            aria-describedby="areaInteresse-msg"
+            placeholder="Em qual área você quer atuar?"
+            required
+          />
+          <p class="form-hint" id="areaInteresse-msg" hidden></p>
+        </div>
+
+        <div class="form-field">
+          <label for="tempoExperiencia">Tempo de experiência (anos)</label>
+          <input
+            class="form-input"
+            type="number"
+            name="tempoExperiencia"
+            id="tempoExperiencia"
+            aria-describedby="tempoExperiencia-msg"
+            min="0"
+            step="any"
+            placeholder="Quantos anos de experiência você tem? Ex.: 2,5"
+            required
+          />
+          <p class="form-hint" id="tempoExperiencia-msg">Se você ainda não tem experiência, informe 0</p>
+        </div>
+
+        <div class="form-field">
+          <label for="localizacao">Localização (opcional)</label>
+          <input
+            class="form-input"
+            type="text"
+            name="localizacao"
+            id="localizacao"
+            aria-describedby="localizacao-msg"
+            placeholder="Em qual cidade você mora? (opcional)"
+          />
+          <p class="form-hint" id="localizacao-msg" hidden></p>
+        </div>
+
+        <hr class="divisor" />
+
+        <fieldset class="perfil-habilidades">
+          <legend class="perfil-titulo">Habilidades</legend>
+          <p class="perfil-descricao">Marque as opções da lista ou digite outra habilidade</p>
+
+          <div class="habilidade-adicionar">
+            <div class="form-field">
+              <label for="inserirHabilidade">Inserir habilidade</label>
+              <input class="form-input" type="text" name="habilidade" id="inserirHabilidade" placeholder="Ex.: Sass" />
+              <p class="form-hint" id="inserirHabilidade-msg" hidden></p>
+            </div>
+
+            <button type="button" class="btn subtle">Adicionar</button>
+          </div>
+
+          <!-- Lista de opções de habilidades pré-definidas -->
+          <div class="habilidades-opcoes">
+            <label class="habilidade-opcao">
+              <input class="form-checkbox" type="checkbox" name="habilidades" value="HTML" /> HTML
+            </label>
+            <label class="habilidade-opcao">
+              <input class="form-checkbox" type="checkbox" name="habilidades" value="CSS" /> CSS
+            </label>
+            <label class="habilidade-opcao">
+              <input class="form-checkbox" type="checkbox" name="habilidades" value="JavaScript" /> JavaScript
+            </label>
+            <label class="habilidade-opcao">
+              <input class="form-checkbox" type="checkbox" name="habilidades" value="Git" /> Git
+            </label>
+            <label class="habilidade-opcao">
+              <input class="form-checkbox" type="checkbox" name="habilidades" value="APIs REST" /> APIs REST
+            </label>
+            <label class="habilidade-opcao">
+              <input class="form-checkbox" type="checkbox" name="habilidades" value="Responsividade" /> Responsividade
+            </label>
+            <label class="habilidade-opcao">
+              <input class="form-checkbox" type="checkbox" name="habilidades" value="Typescript" /> Typescript
+            </label>
+            <label class="habilidade-opcao">
+              <input class="form-checkbox" type="checkbox" name="habilidades" value="React" /> React
+            </label>
+            <label class="habilidade-opcao">
+              <input class="form-checkbox" type="checkbox" name="habilidades" value="Angular" /> Angular
+            </label>
+            <label class="habilidade-opcao">
+              <input class="form-checkbox" type="checkbox" name="habilidades" value="Node.js" /> Node.js
+            </label>
+            <label class="habilidade-opcao">
+              <input class="form-checkbox" type="checkbox" name="habilidades" value="SQL" /> SQL
+            </label>
+            <label class="habilidade-opcao">
+              <input class="form-checkbox" type="checkbox" name="habilidades" value="UX/UI Design" /> UX/UI Design
+            </label>
+          </div>
+        </fieldset>
+
+        <hr class="divisor" />
+
+        <div class="perfil-acoes">
+          <button type="submit" class="btn primary">Salvar e ver análise</button>
+          <button type="button" class="btn outline">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Skillmatch -->
+    <section id="tela-principal" hidden>
+      <h2>Skillmatch</h2>
+      <h3>Meu perfil</h3>
+      <h3>Plano de estudos</h3>
+      <h3>Melhor compatibilidade</h3>
+      <h3>Vagas analisadas</h3>
+      <!-- Aqui vão as vagas e o plano de estudos -->
+    </section>
+  </body>
+</html>

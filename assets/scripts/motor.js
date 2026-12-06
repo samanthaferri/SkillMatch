@@ -314,6 +314,7 @@ async function main() {
     const listaVagasRemotas = vagasRemotasResponse.map(
       (remotasObj) =>
         new VagaRemota(
+          remotasObj.id,
           remotasObj.cargo,
           remotasObj.empresa,
           remotasObj.requisitos,
@@ -330,6 +331,7 @@ async function main() {
     const listaVagasPresenciais = vagasPresenciaisResponse.map(
       (presenciaisObj) =>
         new VagaPresencial(
+          presenciaisObj.id,
           presenciaisObj.cargo,
           presenciaisObj.empresa,
           presenciaisObj.requisitos,

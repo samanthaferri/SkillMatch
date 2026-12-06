@@ -7,6 +7,7 @@ import Vaga from "./Vaga.js";
 
 class VagaPresencial extends Vaga {
   constructor(
+    id,
     cargo,
     empresa,
     requisitos,
@@ -17,7 +18,7 @@ class VagaPresencial extends Vaga {
     valeTransporte
   ) {
     // Usar o construtor da classe Vaga para os atributos em comum
-    super(cargo, empresa, requisitos, salario, areaVaga, valeRefeicao);
+    super(id, cargo, empresa, requisitos, salario, areaVaga, valeRefeicao);
 
     // Adicionar os atributos específicos das vagas presenciais
     this.endereco = endereco;

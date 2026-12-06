@@ -7,6 +7,7 @@ import Vaga from "./Vaga.js";
 
 class VagaRemota extends Vaga {
   constructor(
+    id,
     cargo,
     empresa,
     requisitos,
@@ -17,7 +18,7 @@ class VagaRemota extends Vaga {
     auxilioHomeOffice
   ) {
     // Usar o construtor da classe Vaga para os atributos em comum
-    super(cargo, empresa, requisitos, salario, areaVaga, valeRefeicao);
+    super(id, cargo, empresa, requisitos, salario, areaVaga, valeRefeicao);
 
     // Adicionar os atributos específicos das vagas remotas
     this.equipamentoFornecido = equipamentoFornecido;
