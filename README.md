@@ -8,6 +8,8 @@ O objetivo é identificar quais vagas combinam mais com cada perfil, quais habil
 
 O projeto foi desenvolvido como atividade avaliativa do curso Desenvolvedor(a) Front-End React — SCTEC.
 
+Link do projeto: https://samanthaferri.github.io/SkillMatch/
+
 ## Funcionalidades
 
 O sistema permite:
