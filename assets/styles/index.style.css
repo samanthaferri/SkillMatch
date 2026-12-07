@@ -446,6 +446,16 @@ textarea {
   background-color: var(--color-background-subtle);
 }
 
+#theme-icon {
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  mask: url("../icons/Dark.svg") center / contain no-repeat;
+}
+:root[data-theme="dark"] #theme-icon {
+  mask-image: url("../icons/Light.svg");
+}
+
 /* Botão desabilitado */
 .btn:disabled {
   background-color: var(--color-action-disabled-background);
