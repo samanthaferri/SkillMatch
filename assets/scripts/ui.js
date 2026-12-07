@@ -8,28 +8,28 @@ import { carregarTema, salvarTema } from "./dados.js";
 export function iniciarTema() {
   const html = document.documentElement;
   const themeBtn = document.getElementById("theme-btn");
-  const themeIcon = document.getElementById("theme-icon");
 
   function aplicarTema(tema) {
     html.dataset.theme = tema;
 
-    if (tema === "dark") {
-      themeIcon.src = "./assets/icons/Light.svg";
-      themeBtn.setAttribute("aria-label", "Ativar tema claro");
-    } else {
-      themeIcon.src = "./assets/icons/Dark.svg";
-      themeBtn.setAttribute("aria-label", "Ativar tema escuro");
-    }
+    const temaEscuroAtivo = tema === "dark"; //compara o tema recebido com "dark" (true ou false)
+    themeBtn.setAttribute("aria-pressed", temaEscuroAtivo ? "true" : "false"); //escreve "true" ou "false" no aria pressed
   }
 
-  const temaSalvo = carregarTema();
+  const temaSalvo = carregarTema(); //lê o tema salvo no localstorage -> light na primeira visita
   aplicarTema(temaSalvo);
 
   themeBtn.addEventListener("click", () => {
-    const temaAtual = html.dataset.theme;
-    const novoTema = temaAtual === "dark" ? "light" : "dark";
+    const temaAtual = html.dataset.theme; //data-theme que está no html no momento
 
-    aplicarTema(novoTema);
-    salvarTema(novoTema);
+    let novoTema;
+    if (temaAtual === "dark") {
+      novoTema = "light";
+    } else {
+      novoTema = "dark";
+    }
+
+    aplicarTema(novoTema); //muda o visual e o estado do botao agr
+    salvarTema(novoTema); //guarda essa escolha pra quando o usuario voltar
   });
 }
