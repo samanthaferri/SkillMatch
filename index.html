@@ -6,7 +6,6 @@
     <title>Skillmatch</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" />
     <link rel="stylesheet" href="./assets/styles/index.style.css" />
-
     <script type="module" src="./assets/scripts/main.js"></script>
   </head>
 
@@ -20,8 +19,8 @@
         </div>
 
         <!-- botão para mudar de tema -->
-        <button type="button" class="btn icon" aria-label="Ativar tema escuro">
-          <img src="./assets/icons/Dark.svg" alt="" />
+        <button id="theme-btn" type="button" class="btn icon" aria-label="Ativar tema escuro" aria-pressed="false">
+          <span id="theme-icon" aria-hidden="true"></span>
         </button>
       </div>
     </header>
@@ -34,47 +33,47 @@
           <p class="perfil-descricao">Preencha seus dados para receber uma análise</p>
         </div>
         <div class="form-field">
-          <label for="nomeUsuario">Nome completo</label>
+          <label for="nome-usuario">Nome completo</label>
           <input
             class="form-input"
             type="text"
             name="nome"
-            id="nomeUsuario"
-            aria-describedby="nomeUsuario-msg"
+            id="nome-usuario"
+            aria-describedby="nome-usuario-msg"
             placeholder="Como podemos te chamar?"
             required
           />
-          <p class="form-hint" id="nomeUsuario-msg" hidden></p>
+          <p class="form-hint" id="nome-usuario-msg" hidden></p>
         </div>
 
         <div class="form-field">
-          <label for="areaInteresse">Área de interesse</label>
+          <label for="area-interesse">Área de interesse</label>
           <input
             class="form-input"
             type="text"
-            name="areaInteresse"
-            id="areaInteresse"
-            aria-describedby="areaInteresse-msg"
+            name="area-interesse"
+            id="area-interesse"
+            aria-describedby="area-interesse-msg"
             placeholder="Em qual área você quer atuar?"
             required
           />
-          <p class="form-hint" id="areaInteresse-msg" hidden></p>
+          <p class="form-hint" id="area-interesse-msg" hidden></p>
         </div>
 
         <div class="form-field">
-          <label for="tempoExperiencia">Tempo de experiência (anos)</label>
+          <label for="tempo-experiencia">Tempo de experiência (anos)</label>
           <input
             class="form-input"
             type="number"
-            name="tempoExperiencia"
-            id="tempoExperiencia"
-            aria-describedby="tempoExperiencia-msg"
+            name="tempo-experiencia"
+            id="tempo-experiencia"
+            aria-describedby="tempo-experiencia-msg"
             min="0"
             step="any"
             placeholder="Quantos anos de experiência você tem? Ex.: 2,5"
             required
           />
-          <p class="form-hint" id="tempoExperiencia-msg">Se você ainda não tem experiência, informe 0</p>
+          <p class="form-hint" id="tempo-experiencia-msg">Se você ainda não tem experiência, informe 0</p>
         </div>
 
         <div class="form-field">
@@ -98,9 +97,9 @@
 
           <div class="habilidade-adicionar">
             <div class="form-field">
-              <label for="inserirHabilidade">Inserir habilidade</label>
-              <input class="form-input" type="text" name="habilidade" id="inserirHabilidade" placeholder="Ex.: Sass" />
-              <p class="form-hint" id="inserirHabilidade-msg" hidden></p>
+              <label for="inserir-habilidade">Inserir habilidade</label>
+              <input class="form-input" type="text" name="habilidade" id="inserir-habilidade" placeholder="Ex.: Sass" />
+              <p class="form-hint" id="inserir-habilidade-msg" hidden></p>
             </div>
 
             <button type="button" class="btn subtle">Adicionar</button>
